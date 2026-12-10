@@ -44,6 +44,18 @@ export interface ITestimonialItem {
     ImageUrl: string;
 }
 
+export interface IReckonerItem {
+    Id: number;
+    Title: string;
+    RedirectURL: {
+        Url: string;
+        Description: string;
+    };
+    IconClass: string;
+    DisplayOrder: number;
+    IsActive: boolean;
+}
+
 export interface ISuccessStoryItem {
     Id: number;
     Title: string;
@@ -242,7 +254,7 @@ export default class BpclMrVSupportService {
         const items = await this.sp.web.lists
             .getByTitle("MR_DL_WelcomeBanner")
             .items
-            .select("Id",  "RedirectURL", "FileRef")
+            .select("Id", "RedirectURL", "FileRef")
             .orderBy("Id", false)();
 
         return items.map(
@@ -270,6 +282,34 @@ export default class BpclMrVSupportService {
 
         })
         );
+    }
+
+    // Reckoners
+    public async getReckoners(): Promise<IReckonerItem[]> {
+
+        const items = await this.sp.web.lists
+            .getByTitle("MR_SL_Reckoners")
+            .items
+            .select(
+                "Id",
+                "Title",
+                "RedirectURL",
+                "IconClass",
+                "DisplayOrder",
+                "IsActive"
+            )
+            .filter("IsActive eq 1")
+            .top(3)
+            .orderBy("DisplayOrder", true)();
+
+        return items.map((item: any) => ({
+            Id: item.Id,
+            Title: item.Title,
+            RedirectURL: item.RedirectURL,
+            IconClass: item.IconClass,
+            DisplayOrder: item.DisplayOrder,
+            IsActive: item.IsActive
+        }));
     }
 
 
@@ -566,6 +606,7 @@ export default class BpclMrVSupportService {
             .items
             .select("Id", "Title", "DisplayOrder", "RedirectURL", "CoverImage")
             .filter("IsActive eq 1")
+            .top(8)
             .orderBy("DisplayOrder", true)();
 
         return items.map((item: any) => {
@@ -746,6 +787,7 @@ export default class BpclMrVSupportService {
             )
             .expand("Author")
             .filter(`IsActive eq 1 and Author/EMail eq '${currentUser.Email}'`)
+            .top(3)
             .orderBy("DisplayOrder", true)();
 
         return items.map((item: any) => ({

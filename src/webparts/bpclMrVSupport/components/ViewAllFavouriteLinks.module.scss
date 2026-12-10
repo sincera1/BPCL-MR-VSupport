@@ -10,7 +10,13 @@
   margin: 0 !important;
   padding: 0 !important;
   width: 100% !important;
-  background: #f4f8fb !important;
+  // background: #f4f8fb !important;
+  background: linear-gradient(
+    180deg,
+    #f4f8ff 0%,
+    #eff5ff 27.5%,
+    #f8faff 55%
+  ) !important;
   font-family:
     "Inter",
     system-ui,

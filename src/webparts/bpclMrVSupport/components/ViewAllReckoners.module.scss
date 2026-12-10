@@ -1,0 +1,388 @@
+/* ==========================================
+   VIEW ALL RECKONERS
+   Styles for ViewAllReckoners.tsx
+========================================== */
+
+.pageContainer {
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  color: #263445;
+}
+
+/* Header */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: linear-gradient(110deg, #00347a 0%, #0752a5 100%);
+  border-radius: 12px;
+  color: #fff;
+
+  h3 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: #e4edff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+.backIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: #0752a5;
+    background: #fff;
+  }
+}
+
+.bannerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  font-size: 23px;
+}
+
+/* Main card */
+.cardContainer {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.listCard {
+  overflow: hidden;
+  width: 80%;
+  background: #fff;
+  border: 1px solid #e7edf5 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(0, 52, 122, 0.06);
+}
+
+/* Search */
+.formLabel {
+  display: block;
+  margin-bottom: 7px;
+  color: #344563;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reckonerSearchWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.reckonerSearchIcon {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 13px;
+  color: #64748b;
+  font-size: 14px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.reckonerSearchInput {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px 8px 36px !important;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #dce5f2 !important;
+  border-radius: 8px !important;
+  outline: none;
+  box-shadow: none !important;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: #0752a5 !important;
+    box-shadow: 0 0 0 2px rgba(7, 82, 165, 0.08) !important;
+  }
+}
+
+/* Reckoner grid: one item per row */
+.favouriteLinksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: 12px 18px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.myShortcutsListRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px 12px;
+  color: #0247aa;
+  text-decoration: none !important;
+  background: #f4f7fc;
+  border: 1px solid #e3eaff;
+  border-radius: 40px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  >i {
+    flex: 0 0 auto;
+    color: #0752a5;
+    font-size: 13px;
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    color: #fff;
+    background: #014abc;
+    border-color: #014abc;
+    box-shadow: 0 4px 10px rgba(0, 52, 122, 0.12);
+
+    >i,
+    .shortcutIcon {
+      color: #fff;
+    }
+
+    .shortcutTitle {
+      color: #fff;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0752a5;
+    outline-offset: 2px;
+  }
+}
+
+.shortcutItemContent {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shortcutIconImage {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.shortcutIconFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: #0752a5;
+  border-radius: 50%;
+  font-size: 16px;
+}
+
+.shortcutTitle {
+  overflow: hidden;
+  min-width: 0;
+  color: #0247aa;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.emptyLinksMessage {
+  grid-column: 1 / -1;
+  padding: 28px 15px;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Pagination */
+.paginationSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #edf1f6;
+}
+
+.leftPagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageInfo {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pageSize {
+  width: auto !important;
+  min-width: 112px;
+  color: #475569;
+  border: 1px solid #dce5f2 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+
+  &:focus {
+    border-color: #0752a5 !important;
+    box-shadow: 0 0 0 2px rgba(7, 82, 165, 0.08) !important;
+  }
+}
+
+.paginationSection :global(.pagination) {
+  gap: 4px;
+}
+
+.paginationSection :global(.page-link) {
+  min-width: 30px;
+  padding: 5px 9px;
+  color: #0752a5;
+  background: #fff;
+  border: 1px solid #e3eaf5;
+  border-radius: 5px !important;
+  font-size: 12px;
+  text-align: center;
+}
+
+.paginationSection :global(.page-item.active .page-link) {
+  color: #fff;
+  background: #0752a5;
+  border-color: #0752a5;
+}
+
+.paginationSection :global(.page-item.disabled .page-link) {
+  color: #adb5bd;
+  background: #f8f9fa;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .favouriteLinksGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 11px 14px;
+  }
+
+  .paginationSection {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+  .banner {
+    gap: 10px;
+    padding: 15px;
+
+    h3 {
+      font-size: 17px;
+    }
+
+    p {
+      font-size: 11px;
+    }
+  }
+
+  .bannerIcon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .backIcon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .favouriteLinksGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 10px;
+  }
+
+  .listCard :global(.card-body) {
+    padding: 15px !important;
+  }
+
+  .paginationSection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leftPagination {
+    flex-wrap: wrap;
+  }
+
+  .paginationSection :global(.pagination) {
+    justify-content: flex-start !important;
+  }
+}
+
+.shortcutIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: #0752a5;
+  font-size: 18px;
+  text-align: center;
+  transition: color 0.2s ease;
+}

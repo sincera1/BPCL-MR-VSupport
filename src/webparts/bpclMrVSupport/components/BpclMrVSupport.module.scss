@@ -6,6 +6,12 @@
 :global {
   --bs-font-sans-serif: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(
+    180deg,
+    #f4f8ff 0%,
+    #eff5ff 27.5%,
+    #f8faff 55%
+  ) !important;
 }
 
 :global(.CanvasZoneSectionContainer),
@@ -19,7 +25,12 @@
   margin: 0 !important;
   padding: 0 !important;
   width: 100% !important;
-  background: #ffffff !important;
+   background: linear-gradient(
+    180deg,
+    #f4f8ff 0%,
+    #eff5ff 27.5%,
+    #f8faff 55%
+  ) !important;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -368,68 +379,6 @@
 
 /*---------------------WELCOME BANNER----------------------------*/
 
-.welcomeBanner {
-  width: 100%;
-  height: 60vh;
-  min-height: 350px;
-  overflow: hidden;
-  position: relative;
-}
-
-.welcomeBanner :global(.carousel),
-.welcomeBanner :global(.carousel-inner),
-.welcomeBanner :global(.carousel-item) {
-  width: 100%;
-  height: 100%;
-}
-
-/* Banner image */
-.bannerImg {
-  width: 100%;
-  height: 500px;
-  object-fit: fill;
-  display: block;
-}
-
-/* arrows */
-.welcomeBanner :global(.carousel-control-prev),
-.welcomeBanner :global(.carousel-control-next) {
-  width: 6%;
-  opacity: 1;
-}
-
-.welcomeBanner :global(.carousel-control-prev-icon),
-.welcomeBanner :global(.carousel-control-next-icon) {
-  width: 3rem;
-  height: 3rem;
-}
-
-/* indicators */
-.welcomeBanner :global(.carousel-indicators) {
-  bottom: 15px;
-}
-
-.welcomeBanner :global(.carousel-indicators .active) {
-  background-color: #004c97 !important;
-}
-
-.welcomeBanner :global(.carousel-indicators button) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .welcomeBanner {
-    height: 250px;
-    min-height: auto;
-  }
-
-  .bannerImg {
-    height: 250px;
-  }
-}
 
 .newsBanner .sectionHeading,
 .missionContentSection .sectionHeading,
@@ -832,7 +781,7 @@
 }
 
 .contentDiv h3 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: #1e40af;
   margin-bottom: 6px;
@@ -844,11 +793,22 @@
 
 .contentDiv h3.newsTitle {
 
-  display: block !important;
-  width: 100%;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  // display: block !important;
+  // width: 100%;
+  // // white-space: nowrap !important;  -- remove for new design layout
+  // overflow: hidden !important;
+  // text-overflow: ellipsis !important;
+  // line-clamp: 1 !important; // added for new design layout
+  // -webkit-line-clamp: 1 !important; // added for new design layout
+
+  // all are new style for new design layout
+      display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+      line-clamp: 1 !important;
+    -webkit-line-clamp: 1 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: 100%;
 }
 
 
@@ -969,14 +929,15 @@
 }
 
 .sideCard {
-  background: #333333;
-  border-radius: 18px;
-  padding: 16px;
+  background: #5F9DF7;
+  border-radius: 10px; // changed from 18px to 10px for new design
+  padding: 0px 16px 0px 16px; // changed from 16px to 0px for new design
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  margin-top: 20px;
-  height: 330px;
+  box-shadow: 0 4px 16px rgba(0,48,120,.08);
+  // margin-top: 20px; for new design, removed margin-top
+  height: 445px;
+  overflow: hidden; // for new design, added overflow hidden to remove scroll bar
 }
 
 .performanceList,
@@ -1011,12 +972,13 @@
 
 
 .staticHighlights {
-  background: #333333;
+  // background: #333333; -- removed bg for new design
   border-radius: 18px;
-  padding: 16px;
+  padding: 10px 0px 10px 0px; // changed from 16px to 10px for new design
+  // padding: 16px; -- removed padding for new design
   display: flex;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  height: 330px;
+  // box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); -- removed box-shadow for new design
+  // height: 330px; ----- removed heiht for new design
 }
 
 .staticHighCard {
@@ -1028,8 +990,8 @@
 }
 
 .staticImg {
-  width: 120px;
-  height: 120px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   border-radius: 12px;
   margin-bottom: 12px;
@@ -1042,7 +1004,7 @@
 }
 
 .staticDescription {
-  font-size: 14px;
+  font-size: 11px; //--- changed from 14px to 11px for new design
   color: #fff;
 }
 
@@ -1076,13 +1038,6 @@
   }
 }
 
-// .tabCarouselImg {
-//   width: 100%;
-//   height: 330px;
-//   object-fit: cover;
-//   border-radius: 16px;
-// }
-
 .customCarousel {
 
   :global(.carousel-indicators) {
@@ -1110,7 +1065,7 @@
 
 .carouselCard {
   position: relative;
-  height: 330px; // Total card height
+  height: 180px; // Total card height
   border-radius: 16px;
   overflow: hidden;
   background: #fff;
@@ -1120,8 +1075,6 @@
 .tabCarouselImg {
   width: 100%;
   height: 100%;
-  object-fit: contain; // Shows the complete image
-  background: #f8f9fa; // Fills empty space around image
   display: block;
 }
 
@@ -1282,23 +1235,25 @@
 /* ================= QUICK LINKS ================= */
 
 .quickLinksList {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  flex: 1;
-  align-content: flex-start;
+  // display: grid;
+  // grid-template-columns: repeat(2, 1fr);
+  // gap: 12px;
+  // flex: 1;
+  // align-content: flex-start;
 
-  max-height: 360px;
-  /* around 6 items visible */
-  overflow-y: auto;
-  padding-right: 4px;
+  // max-height: 360px;
+  // /* around 6 items visible */
+  // overflow-y: auto;
+  // padding-right: 4px;
 
-  scrollbar-width: thin;
-  scrollbar-color: #666 #2b2b2b;
+  // scrollbar-width: thin;
+  // scrollbar-color: #666 #2b2b2b;
 
-  @media (max-width: 575px) {
-    gap: 8px;
-  }
+  // @media (max-width: 575px) {
+  //   gap: 8px;
+  // }
+  margin-bottom: 5px;
+
 }
 
 /* Chrome scrollbar */
@@ -1322,11 +1277,12 @@
   gap: 12px;
   color: #fff;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   // transition: 0.3s ease;
   width: fit-content;
   text-decoration: none;
+  margin-bottom: 10px;
  
   &:hover {
     // transform: translateX(4px);
@@ -1537,6 +1493,7 @@
   // box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
   box-shadow:0 4px 16px rgba(0, 48, 120, 0.08);
   background: #ffffff;
+  border: 1px solid #0000000A;
 }
 
 .newsannounceBanner :global(.carousel-indicators) {
@@ -1573,7 +1530,7 @@
 }
 
 .newsannounceBanner .bannerTitle h4 { 
-  color: #1e40af;
+  color: #163A5F; //--- color changed from #1e40af to #163A5F for new design
   font-size: 15px;
   font-weight: 500;
   margin: 10px;
@@ -1596,7 +1553,7 @@
 }
 
 .bannerTitle h4 {
-  color: #1e40af;
+  color: #163A5F;
   font-size: 15px;
   font-weight: 500;
   margin: 10px 0px;
@@ -1612,9 +1569,9 @@
 }
 
 .seeAll {
-  font-size: 14px;
+  font-size: 11px;
   cursor: pointer;
-  color: #0072b0;
+  color: #0247AA; // changed from #0072b0 to #0247AA  for new design
   text-decoration: none !important;
   margin-right: 10px;
 }
@@ -1780,9 +1737,6 @@
   max-width: 100%;
   background: #fff;
   padding: 10px 20px;
-  border-radius: 10px;
-  margin-top: 20px;
-  box-shadow: 0 4px 16px rgba(0, 48, 120, 0.08);
 }
 
 .eventsBanner .verticalEventMarqueeWrapper {
@@ -1870,8 +1824,8 @@
 
 
 .eventContent h3 {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   margin-bottom: 6px;
   line-height: 1.2;
 
@@ -1887,7 +1841,8 @@
   font-size: 12px;
   color: #003296;
   font-weight: 500;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
+  margin-top:2px;
 }
 
 .metaItem {
@@ -2008,15 +1963,9 @@
   font-size: 20px;
   font-weight: 600;
   margin: 0px 10px 20px;
-  color: #000000;
+  color: #0247aa;
 }
 
-.missionContentSection {
-  background: #edf4fe;
-  padding: 40px 56px;
-  border-radius: 0px;
-  position: relative;
-}
 
 // .missionContentSection .cardCommon {
 //   height: 174px !important;
@@ -2024,12 +1973,15 @@
 
 .missionContent {
   margin-top: 12px;
+  // display: flex;
+    align-items: center;
+    // gap: 10px;
 }
 
 .missionContent .titleText {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  color: #1e40af;
+  color: #0247AA;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2038,37 +1990,36 @@
 }
 
 .missionContent .desc {
-  font-size: 14px;
-  color: #555;
+  font-size: 13px;
+  color: #263B59;
   margin-bottom: 8px;
-  line-height: 1.4;
+  // line-height: 1.4;
   text-transform: capitalize;
-  max-height: 4.2em;
+  // max-height: 4.2em;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  margin-top: 5px;
 }
 
-.missionContentSection :global(.swiper-slide) {
-  padding: 10px 6px 20px 6px !important;
-}
+// .missionContentSection :global(.swiper-slide) {
+//   padding: 10px 6px 20px 6px !important;
+// }
 
 
 .missionContentSection {
-  background: #edf4fe;
-  padding: 40px 56px;
   border-radius: 0px;
   position: relative;
 }
 
 .cardCommon {
-  box-shadow: 0px 11px 14px 0px #00347A14;
+  // box-shadow: 0px 11px 14px 0px #00347A14;
   border-radius: 16px !important;
   border: none !important;
 }
 
 .missionContentSection .cardCommon {
-  height: 190px !important;
+  height: 220px !important;
 }
 
 .missionHeader {
@@ -2089,14 +2040,6 @@
   right: 60px;
   top: 30px;
   z-index: 10;
-}
-
-
-
-.missionContentSection {
-  position: relative;
-  background: #edf4fe;
-  padding: 40px 56px;
 }
 
 .missionPrev,
@@ -2131,7 +2074,7 @@
   width: 100%;
   padding-top: 30px;
   padding-bottom: 30px;
-  background-color: #ffffff;
+  // background-color: #ffffff;
 }
 
 .sectionHeading {
@@ -2259,9 +2202,7 @@
 }
 
 .missionContentSection {
-  background: #edf4fe;
-  padding: 40px 56px;
-  border-radius: 0;
+  // padding: 20px;
   position: relative;
 }
 
@@ -2311,11 +2252,17 @@
    LEFT CONTENT
 ========================= */
 .birthdayCarouselSection .leftContent,
-.weeklyNoticesCarouselSection .leftContent,
 .businessPlanCarouselSection .leftContent {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex: 1;
+}
+
+.weeklyNoticesCarouselSection .leftContent{
+  display: flex;
+  align-items: center;
+  gap: 5px;
   flex: 1;
 }
 
@@ -2350,14 +2297,10 @@
 
 .NoticesleftCard::before {
   content: "\F1F6";
-  /* Bootstrap Icons - calendar3 */
   font-family: "bootstrap-icons";
   position: absolute;
-  font-size: 118px;
+  font-size: 100px;
   color: #037ec4;
-  // opacity: 0.08;
-  // right: -5px;
-  // bottom: -8px;
   z-index: 0;
 }
 
@@ -2368,7 +2311,7 @@
 }
 
 .NoticesName {
-  font-size: 18px;
+  font-size: 10px;
   font-weight: 700;
   color: #000;
   margin-bottom: 4px;
@@ -2376,7 +2319,7 @@
 }
 
 .NoticesDate {
-  font-size: 11px;
+  font-size: 7px;
   color: #000;
   margin: 0;
 }
@@ -2403,10 +2346,17 @@
 }
 
 .birthdayCarouselSection .desc,
-.weeklyNoticesCarouselSection .desc,
 .businessPlanCarouselSection .desc {
   font-size: 13px;
   color: #374151;
+  // max-width: 520px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.weeklyNoticesCarouselSection .desc{
+  font-size: 11px;
+  color: #263b59;
   // max-width: 520px;
   margin-bottom: 8px;
   line-height: 1.6;
@@ -2474,7 +2424,7 @@
 
 .SafetyTipsCarouselSection :global(.carousel-indicators) {
   position: absolute;
-  bottom: -12px;
+  // bottom: -12px;------- removed for new design
   right: 14px;
   left: auto;
   margin: 0;
@@ -2699,8 +2649,7 @@
 }
 
 .weeklyNoticesCarouselSection {
-  background: #003296;
-  // padding: 40px;
+ 
   border-radius: 0px;
   position: relative;
 }
@@ -2718,17 +2667,13 @@
   text-decoration: none;
 }
 
-
 .weeklyNoticesViewmore {
-  position: absolute;
-  color: #037ec4;
+  
+  color: #0247aa;
   cursor: pointer;
-  font-size: 14px;
-  right: 30px;
+  font-size: 11px;
   text-decoration: none !important;
   z-index: 999;
-  top: 20px;
-
 }
 
 .businessPlanCarouselSection {
@@ -2752,9 +2697,9 @@
 }
 
 .weeklyNoticesCarouselSection .title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #037ec4;
+  font-size: 13px;
+  font-weight: 600;
+  color: #263b59;
   margin: 0;
   margin-bottom: 10px;
   white-space: nowrap;
@@ -2807,7 +2752,7 @@
 }
 
 .SafetyTipsCarouselSection {
-  background: #242424;
+  // background: #242424; --------- remove for new design
   // padding: 40px;
   border-radius: 0px;
   position: relative;
@@ -2815,6 +2760,8 @@
 
 .SafetyTipsCarouselSection .SafetyTipsCarouselSectionCard {
   min-height: 140px !important;
+  border-radius: 10px; //---------- added for new design 
+  border: 1px solid #0000000a !important;
 }
 
 
@@ -2825,22 +2772,12 @@
 //   position: relative;
 // }
 
-.SafetyTipsCarouselSection .title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #242424;
-  margin: 0;
-  margin-bottom: 10px;
-  text-transform: capitalize;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-transform: capitalize;
-}
+
+
 
 .SafetyTipsCarouselSection .desc {
   font-size: 13px;
-  color: #374151;
+  color: #263B59; //--- change to #263B59 for new design
   // max-width: 520px;
   margin-bottom: 8px;
   line-height: 1.6;
@@ -2996,20 +2933,12 @@
 
 .portalInfoCard {
   background: #ffffff;
-  border-top: 4px solid #003296;
-  border-radius: 18px;
-  padding: 20px;
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   overflow: hidden;
-
-  // &:hover {
-  //   transform: translateY(-4px);
-  // }
 }
 
 .portalYellowTheme {
@@ -3758,20 +3687,20 @@
   margin-bottom: 8px;
 }
 
-.seeAll {
-  font-size: 14px;
-  cursor: pointer;
-  color: #0072b0;
-  text-decoration: none !important;
-  margin-right: 10px;
-}
+// .seeAll {
+//   font-size: 14px;
+//   cursor: pointer;
+//   color: #0072b0;
+//   text-decoration: none !important;
+//   margin-right: 10px;
+// }
 
-.broadcastBanner .seeAll {
-  font-size: 14px;
-  cursor: pointer;
-  color: #ffe15f;
-  text-decoration: none !important;
-}
+// .broadcastBanner .seeAll {
+//   font-size: 14px;
+//   cursor: pointer;
+//   color: #ffe15f;
+//   text-decoration: none !important;
+// }
 
 .broadcastBanner .seeAll,
 .eventsBanner .seeAll {
@@ -3867,5 +3796,478 @@
 
   100% {
     transform: translateY(-50%);
+  }
+}
+
+
+
+
+      // ------------------ new design layout new styles ---------------------
+
+.staticHighlightsWrapper{
+background: #5F9DF7;
+  border-radius: 10px; // changed from 18px to 10px for new design
+  padding: 0px 16px 0px 16px; // changed from 16px to 0px for new design
+  box-shadow: 0 4px 16px rgba(0,48,120,.08);
+}
+
+.QuicklinksImage{
+  width: 30px;
+  height: auto;
+}
+
+.QuicklinksText{
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-left: 12px;
+}
+
+.bannerTitlelight {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bannerTitlelight h4 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 10px 0px;
+  padding: 4px 0px;
+}
+
+.seeAlllight {
+  font-size: 11px;
+  cursor: pointer;
+  color: #fff; // changed from #0072b0 to #fff  for new design
+  text-decoration: none !important;
+  margin-right: 10px;
+}
+
+.mrbroadcastWrapper{
+  padding: 0px 16px 0px 16px; 
+  background: #fff;
+  border-radius: 10px; // changed from 18px to 10px for
+  height: 225px;
+  box-shadow: 0 4px 16px rgba(0,48,120,.08);
+  margin-top:20px;
+  overflow: hidden;
+  border: 1px solid #0000000A;
+}
+
+.mrbroadcastContent{
+  border-bottom: 1px solid #e8e8e8;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.MrBroadcastImage{
+  width: 35px;
+  height: auto;
+  margin-right: 12px;
+}
+.MrBroadcastText{
+ font-size: 14px;
+    font-weight: 600;
+    color: #263B59;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .SafetyTipsCarouselSectionHeader{
+    background: #DBE4FF !important;
+    border-radius: 10px 10px 0px 0px !important;
+    border: 1px solid #0000000a !important;
+  }
+
+  .SafetyTipsCarouselSectionHeader .title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0247AA;
+  margin: 4px;
+}
+
+.safetyTipsCarouselItem{
+      display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+.safetyTipsitemImage{
+  height: 60px;
+  width: 60px;
+}
+
+
+
+// ------------------ajay
+
+/***** 07/12/26 Monday css *****/
+.weeklyNoticeHeader {
+  font-weight: 600;
+  font-size: 15px;
+  color: #163a5f;
+  // margin: 10px;
+  margin: 4px 0;
+}
+ 
+/***** Recknoners *****/
+ 
+.reckonersListArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  // padding: 10px;
+}
+ 
+.reckonersListRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e8edf5;
+  font-size: 12px;
+  font-weight: 500;
+  color: #263b59;
+  cursor: pointer;
+  transition: all 0.3s ease;
+ 
+  // &:hover {
+  //   padding-left: 5px;
+  // }
+ 
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+  }
+ 
+  i {
+    font-size: 12px;
+    flex-shrink: 0;
+    color: #0247aa;
+  }
+}
+/***** End Recknoners *****/
+ 
+/***** my shortcuts *****/
+.linksSection {
+  background: #f5f9ff;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #f1f3f6;
+}
+ 
+.linkCard {
+  width: 100%;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  border: 1px solid #e3eaff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+.linkCard:hover {
+  background: #014abc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+ 
+.linkCard:hover .linkDesc {
+  color: #fff;
+}
+ 
+.linkCard:hover .iconWrapper {
+  background: #ffe593;
+  color: #3a3a3a;
+}
+ 
+.linkCard:hover .arrowWrapper {
+  color: #fff;
+}
+ 
+.iconWrapper {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d6efd;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: all 0.25s ease-in-out;
+}
+ 
+.textWrapper {
+  display: flex;
+  align-items: center;
+}
+ 
+.linkDesc {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0247aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 225px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease-in-out;
+}
+ 
+.arrowWrapper {
+  font-size: 16px;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease-in-out;
+}
+ 
+/* Tablet */
+@media (max-width: 768px) {
+  .linkDesc {
+    max-width: 160px;
+    font-size: 14px;
+  }
+ 
+  .iconWrapper {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+ 
+/* Mobile */
+@media (max-width: 480px) {
+  .linkCard {
+    padding: 12px;
+  }
+ 
+  .linkDesc {
+    max-width: 120px;
+    font-size: 13.5px;
+  }
+ 
+  .iconWrapper {
+    width: 32px;
+    height: 32px;
+  }
+}
+ 
+// .shortcutsListRow {
+//   background: #fff;
+//   border: 1px solid #e3eaff;
+//   border-radius: 40px;
+//   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+//   cursor: pointer;
+//   padding: 8px 12px;
+//   transition: all 0.25s ease-in-out;
+//   width: 100%;
+ 
+//   background: #fff;
+//   border: 1px solid #e3eaff;
+//   border-radius: 40px;
+//   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+//   cursor: pointer;
+//   padding: 8px 12px;
+//   transition: all 0.25s ease-in-out;
+//   width: 100%;
+// }
+ 
+.myShortcutsListRow {
+  background: #f4f5f8;
+  border: 1px solid #e3eaff;
+  border-radius: 40px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  padding: 5px;
+  width: 100%;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #e8edf5;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0247aa;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+ 
+  // &:hover {
+  //   padding-left: 5px;
+  // }
+ 
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+  }
+ 
+  i {
+    font-size: 12px;
+    flex-shrink: 0;
+    color: #0247aa;
+  }
+}
+.rowTwoCard {
+  height: 220px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 11px 14px 0 #00347a14;
+  overflow: hidden;
+  border: 1px solid #0000000a !important;
+}
+/***** End my shortcuts *****/
+ 
+/* Responsive Second Row Cards */
+@media (max-width: 768px) {
+  .rowTwoCard {
+    height: auto !important;
+    min-height: 220px;
+    overflow: visible;
+  }
+ 
+  .weeklyNoticesCarouselSection .bannerCard {
+    width: 100%;
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+  .weeklyNoticesCarouselSection .leftContent {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+  .weeklyNoticesCarouselSection .rightContent {
+    width: 100%;
+    margin: 10px 0;
+    text-align: center;
+  }
+ 
+  .weeklyNoticesCarouselSection .desc {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+ 
+/***** End 07/12/26 Monday css *****/
+ 
+.blueBg {
+  background: #5f9df7;
+}
+ 
+/***** mr events *****/
+.rowFourthCard {
+  height: 220px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 11px 14px 0 #00347a14;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .rowFourthCard {
+    height: auto !important;
+    min-height: 240px;
+    overflow: visible;
+  }
+}
+
+.rowFifthCard{
+  height: 220px !important;
+  border-radius: 10px !important;
+  // box-shadow: 0 11px 14px 0 #00347a14;
+  border: 1px solid #0000000A !important;
+  overflow: hidden;
+}
+ 
+/***** End mr events *****/
+/*** today changes ***/
+ 
+/* Weekly Notices - Fixed alignment */
+ 
+.weeklyNoticesCarouselSection .bannerCard {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 132px;
+  padding: 6px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+ 
+.weeklyNoticesCarouselSection .leftContent {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 120px;
+  min-width: 120px;
+}
+ 
+.weeklyNoticesCarouselSection .NoticesleftCard {
+  width: 120px;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+ 
+.weeklyNoticesCarouselSection .rightContent {
+  flex: 1;
+  // min-width: 0;
+  margin: 0 12px;
+}
+ 
+.weeklyNoticesCarouselSection .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+ 
+.weeklyNoticesCarouselSection .desc {
+  width: 100%;
+  min-height: 55px; // 08/12/26 - Tuesday
+  max-height: 55px; // 08/12/26 - Tuesday
+  line-height: 17px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.customCardHeader {
+  border-bottom: 1px solid #e0e0e069 !important;
+}
+
+
+@media (max-width: 1366px){
+  .staticDescription{
+    font-size: 9px !important;
   }
 }
