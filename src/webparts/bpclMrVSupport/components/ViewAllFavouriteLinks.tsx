@@ -263,7 +263,7 @@ const ViewAllFavouriteLinks: React.FC<
           </div>
 
           <div>
-            <h3>Favourite Links</h3>
+            <h3>Shorcut Links</h3>
             <p>
               Keep your most-used links organized and available whenever you
               need them.

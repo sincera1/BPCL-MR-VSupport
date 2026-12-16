@@ -2,8 +2,7 @@ import * as React from 'react';
 import styles from './BpclMrVSupport.module.scss';
 import type { IBpclMrVSupportProps } from './IBpclMrVSupportProps';
 import { Carousel, Col, Container, Row, Nav, Card, Navbar, NavDropdown } from 'react-bootstrap';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation } from 'swiper/modules';
+
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
@@ -15,6 +14,7 @@ import NewsAnnouncement from '../assets/governance.jpg';
 // import BDcelebration from '../assets/celebration-BD.png';
 import GoldShild from '../assets/saftey-dashboard1.png';
 import Savemoney from '../assets/saftey-dashboard2.png';
+import ShortcutIcon from '../assets/shortcutsicon.png';
 import BpclMrVSupportService, {
   INavigationMenuItem, IBusinessUnit, ISafetyDashBoardItem, ITestimonialItem, ISuccessStoryItem, IEmployeeGreetingItem, IWeeklyNoticeItem, IReckonerItem,
   //  IWelcomeBannerItem, 
@@ -30,7 +30,7 @@ import ViewAllLateralMoves from "./ViewAllLateralMoves";
 import ViewAllBroadcasts from "./ViewAllBroadcasts";
 import ViewAllFavouriteLinks from "./ViewAllFavouriteLinks";
 import ViewAllReckoners from "./ViewAllReckoners";
-import ViewAllQuickLinks from "./ViewAllQuickLinks";
+
 
 
 import MrBroadcastimage from '../assets/MR-broadcast.png';
@@ -56,9 +56,9 @@ const translations: any = {
     safetyTips: "Safety Tips",
     teamOperatingPrinciples: "Team Operating Principles",
     lateralMovesholidaylistquicklinks: "Lateral Moves, Holiday List & Favourite Links",
-    visionMission: "Vision & Mission",
     businessUnits: "Business Units",
-    reckoners: "Reckoners"
+    reckoners: "Reckoners",
+    mrReports: "MR Reports"
   },
 
   Hindi: {
@@ -70,7 +70,7 @@ const translations: any = {
     mrBroadcasts: "एमआर प्रसारण",
     mrEvents: "एमआर कार्यक्रम",
     weeklyNotices: "साप्ताहिक सूचनाएँ",
-    mrBusinessPlan: "एमआर बिजनेस प्लान",
+    mrBusinessPlan: "एमआर व्यवसाय योजना",
     holidayListQuickLinks: "छुट्टियों की सूची एवं त्वरित लिंक",
     lateralMoves: "लेटरल मूव्स",
     holidayList: "छुट्टियों की सूची",
@@ -79,9 +79,9 @@ const translations: any = {
     safetyTips: "सुरक्षा सुझाव",
     teamOperatingPrinciples: "टीम संचालन सिद्धांत",
     lateralMovesholidaylistquicklinks: "लेटरल मूव्स, छुट्टियों की सूची एवं त्वरित लिंक",
-    visionMission: "विजन एवं मिशन",
     businessUnits: "बिजनेस यूनिट्स",
-    reckoners: "रेकनर्स"
+    reckoners: "रेकनर्स",
+    mrReports: "एमआर रिपोर्ट्स"
   },
 
   Marathi: {
@@ -93,7 +93,6 @@ const translations: any = {
     mrBroadcasts: "एमआर प्रसारण",
     mrEvents: "एमआर कार्यक्रम",
     weeklyNotices: "साप्ताहिक सूचना",
-    mrBusinessPlan: "एमआर व्यवसाय योजना",
     holidayListQuickLinks: "सुट्टी यादी व द्रुत दुवे",
     lateralMoves: "लेटरल मूव्ह्स",
     holidayList: "सुट्टी यादी",
@@ -102,9 +101,10 @@ const translations: any = {
     safetyTips: "सुरक्षा सूचना",
     teamOperatingPrinciples: "टीम ऑपरेटिंग प्रिन्सिपल्स",
     lateralMovesholidaylistquicklinks: "लेटरल मूव्ह्स, सुट्टी यादी व द्रुत दुवे",
-    visionMission: "दृष्टी व ध्येय",
+
     businessUnits: "व्यवसाय युनिट्स",
-    reckoners: "रेकनर्स"
+    reckoners: "रेकनर्स",
+    mrReports: "एमआर अहवाल"
   }
 };
 
@@ -734,22 +734,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       );
     }
 
-    if (this.state.showViewAllQuickLinksPage) {
-      return (
-        <ViewAllQuickLinks
-          {...this.props}
-          onBack={() =>
-            this.setState({
-              showViewAllQuickLinksPage: false
-            })
-          }
-        />
-      );
-    }
-
-
-
-
 
     if (this.state.showLateralMovesPage) {
       return (
@@ -1339,13 +1323,13 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
 
             {/* ---------- Quick Links ---------- */}
-            <Col>
+            <Col xs={12} sm={6} md={3}>
               <div>
                 <div className={styles.sideCard}>
                   <div className={styles.bannerTitlelight}>
                     <h4>{t.quickLinks}</h4>
-                    <a
-                      className={styles.weeklyNoticesViewmore}
+                    {/* <a
+                      className={styles.seeAlllight}
                       style={{ cursor: "pointer" }}
                       onClick={() =>
                         this.setState({
@@ -1354,7 +1338,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       }
                     >
                       See All
-                    </a>
+                    </a> */}
+
                   </div>
 
                   <div className={styles.quickLinksList}>
@@ -1550,7 +1535,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               <div className={styles.bannerCard}>
                                 <div className={styles.leftContent}>
                                   <img
-                                    src={`${this.props.context.pageContext.web.absoluteUrl}/SiteAssets/Images/MRBusinessPlan.jpg`}
+                                    src={`${this.props.context.pageContext.web.absoluteUrl}/SiteAssets/Images/MRBusinessPlan.png`}
                                     alt="Business Plan"
                                     className={styles.profileImg}
                                   />
@@ -1696,7 +1681,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             }}
                           >
                             <span>
-                              <i className="bi bi-link-45deg me-2" />
+                              {/* <i className="bi bi-link-45deg me-2" /> */}
+                              <img
+                                src={ShortcutIcon}
+                                width="30"
+                                height="30"
+                              />
                               {item.Title}
                             </span>
 
@@ -1886,7 +1876,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           <Row className={` ${styles.blueBg} py-5 px-3 my-4`}>
             {/* <!-- ========== Start MR Events Section ========== --> */}
 
-            <Col xs={12} sm={6} md={4}>
+            <Col>
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -2007,7 +1997,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
             {/* <!-- ========== Start Lateral Moves Section ========== --> */}
 
-            <Col xs={12} sm={6} md={4}>
+            <Col>
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -2027,7 +2017,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                     See All
                   </a>
                 </Card.Header>
-                <Card.Body className="px-2 py-2">
+                <Card.Body>
                   <div className={styles.portalInfoCard}>
                     <div className={styles.portalListArea}>
                       {this.state.lateralMoves &&
@@ -2078,7 +2068,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
             {/* <!-- ========== Start Success Stories Section ========== --> */}
 
-            <Col xs={12} sm={6} md={4}>
+            <Col xs={12} sm={6} md={3}>
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -2135,59 +2125,23 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
 
           <Row className="mt-3">
-            <Col md={8}>
+            <Col md={9}>
               <div className={styles.missionContentSection}>
-
-
-                {/* <div className={styles.missionHeader}>
-                  <h4 className={styles.sectionHeading}>
-                    {t.visionMission}
-                  </h4>
-
-                  {this.state.vissionMission.length > 0 && (
-                    <div className={styles.topRightControls}>
-                      <button
-                        className={styles.missionPrev}
-                        aria-label="Previous"
-                      >
-                        <i className="bi bi-chevron-left" />
-                      </button>
-
-                      <button
-                        className={styles.missionNext}
-                        aria-label="Next"
-                      >
-                        <i className="bi bi-chevron-right" />
-                      </button>
-                    </div>
-                  )}
-                </div> */}
-
                 {this.state.vissionMission &&
                   this.state.vissionMission.length > 0 ? (
-                  <Swiper
-                    modules={[Navigation, Autoplay]}
-                    spaceBetween={16}
-                    slidesPerView={2}
-                    navigation={{
-                      prevEl: `.${styles.missionPrev}`,
-                      nextEl: `.${styles.missionNext}`,
-                    }}
-                    loop
-                    breakpoints={{
-                      0: { slidesPerView: 1 },
-                      576: { slidesPerView: 1.2 },
-                      768: { slidesPerView: 2 },
-                      992: { slidesPerView: 2 },
-                    }}
-                  >
+                  <Row>
                     {this.state.vissionMission.map((item) => (
-                      <SwiperSlide key={item.Id}>
+                      <Col md={6} sm={6} xs={12} key={item.Id}>
                         <Card className={styles.rowFifthCard}>
                           <Card.Header
                             className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white border-0`}
                           >
-                            <h3 className={styles.weeklyNoticeHeader}>{item.VMTitle}</h3>
+                            <h3 className={styles.weeklyNoticeHeader}>{localStorage.getItem("MRLanguage") === "Hindi"
+                              ? item.TitleHindi || item.VMTitle
+                              : localStorage.getItem("MRLanguage") === "Marathi"
+                                ? item.TitleMarathi || item.VMTitle
+                                : item.VMTitle}</h3>
+
 
                           </Card.Header>
                           <Card.Body className='pt-0'>
@@ -2223,9 +2177,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             </div>
                           </Card.Body>
                         </Card>
-                      </SwiperSlide>
+                      </Col>
                     ))}
-                  </Swiper>
+                  </Row>
                 ) : (
                   <div className={styles.noDataWrapper}>
                     <p className={styles.noDataText}>No data to display</p>
@@ -2234,7 +2188,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               </div>
             </Col>
 
-            <Col md={4}>
+            <Col md={3}>
               <Card className={styles.rowFifthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}

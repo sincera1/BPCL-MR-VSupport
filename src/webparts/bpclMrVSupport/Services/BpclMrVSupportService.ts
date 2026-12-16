@@ -150,6 +150,8 @@ export interface IVissionMissionItem {
     Id: number;
     VMTitle: string;
     VMDescription: string;
+    TitleHindi?: string;
+    TitleMarathi?: string;
     ImageUrl: string;
 }
 
@@ -460,7 +462,7 @@ export default class BpclMrVSupportService {
             .expand("AttachmentFiles")
             .filter(filterQuery)
             .orderBy("PublishedDate", false)
-            .top(15)();
+            .top(2)();
 
         return items.map(item => {
 
@@ -606,7 +608,7 @@ export default class BpclMrVSupportService {
             .items
             .select("Id", "Title", "DisplayOrder", "RedirectURL", "CoverImage")
             .filter("IsActive eq 1")
-            .top(8)
+            .top(6)
             .orderBy("DisplayOrder", true)();
 
         return items.map((item: any) => {
@@ -863,7 +865,7 @@ export default class BpclMrVSupportService {
         const items = await this.sp.web.lists.getByTitle("MR_SL_VissionMission")
 
             .items
-            .select("Id", "VMTitle", "VMDescription", "AttachmentFiles", "AttachmentFiles/FileName")
+            .select("Id", "VMTitle", "VMDescription", "AttachmentFiles", "TitleHindi","TitleMarathi", "AttachmentFiles/FileName")
             .expand("AttachmentFiles")
             .orderBy("Id", false)();
 
@@ -880,6 +882,8 @@ export default class BpclMrVSupportService {
                 Id: item.Id,
                 VMTitle: item.VMTitle,
                 VMDescription: item.VMDescription,
+                TitleHindi: item.TitleHindi,
+                TitleMarathi: item.TitleMarathi,
                 ImageUrl: imageUrl
             };
 

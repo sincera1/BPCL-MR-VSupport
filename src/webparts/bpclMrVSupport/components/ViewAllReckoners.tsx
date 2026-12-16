@@ -111,14 +111,14 @@ const ViewAllReckoners: React.FC<IReckonersProps> = (props) => {
 
                   <div className={styles.reckonerSearchWrapper}>
 
-                    <i
+                    {/* <i
                       className={`bi bi-search ${styles.reckonerSearchIcon}`}
                       aria-hidden="true"
-                    />
+                    /> */}
 
                     <Form.Control
                       type="search"
-                      className={styles.reckonerSearchInput}
+                      // className={styles.reckonerSearchInput}
                       placeholder="Search by reckoner title..."
                       aria-label="Search reckoners"
                       value={searchText}
