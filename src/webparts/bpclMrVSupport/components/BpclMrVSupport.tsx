@@ -1,28 +1,53 @@
-import * as React from 'react';
-import styles from './BpclMrVSupport.module.scss';
-import type { IBpclMrVSupportProps } from './IBpclMrVSupportProps';
-import { Carousel, Col, Container, Row, Nav, Card, Navbar, NavDropdown } from 'react-bootstrap';
+import * as React from "react";
+import styles from "./BpclMrVSupport.module.scss";
+import type { IBpclMrVSupportProps } from "./IBpclMrVSupportProps";
+import {
+  Carousel,
+  Col,
+  Container,
+  Row,
+  Nav,
+  Card,
+  Navbar,
+  NavDropdown,
+} from "react-bootstrap";
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/autoplay';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/autoplay";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import Loader from "../Services/Loader";
 
-import NewsAnnouncement from '../assets/governance.jpg';
+import NewsAnnouncement from "../assets/governance.jpg";
 // import BDcelebration from '../assets/celebration-BD.png';
-import GoldShild from '../assets/saftey-dashboard1.png';
-import Savemoney from '../assets/saftey-dashboard2.png';
-import ShortcutIcon from '../assets/shortcutsicon.png';
+import GoldShild from "../assets/saftey-dashboard1.png";
+import Savemoney from "../assets/saftey-dashboard2.png";
+import ShortcutIcon from "../assets/shortcutsicon.png";
 import BpclMrVSupportService, {
-  INavigationMenuItem, IBusinessUnit, ISafetyDashBoardItem, ITestimonialItem, ISuccessStoryItem, IEmployeeGreetingItem, IWeeklyNoticeItem, IReckonerItem,
-  //  IWelcomeBannerItem, 
-  IQuickLinkItem, ILateralMoveItem, IHolidayItem, IFavouriteLinkItem, ISafetyTipItem, ITeamOperatingPrincipleItem, IVissionMissionItem, ICorporateNewsItem, IBroadcastItem, IBusinessPlanItem
-} from '../Services/BpclMrVSupportService';
-import ViewAllBusinessPlan from './VIewAllBusinessPlan';
-import ViewAllWeeklyNotices from './ViewAllWeeklyNotices';
-import ViewAllHolidayList from './ViewAllHolidayList';
+  INavigationMenuItem,
+  IBusinessUnit,
+  ISafetyDashBoardItem,
+  ITestimonialItem,
+  ISuccessStoryItem,
+  IEmployeeGreetingItem,
+  IWeeklyNoticeItem,
+  IReckonerItem,
+  //  IWelcomeBannerItem,
+  IQuickLinkItem,
+  ILateralMoveItem,
+  IHolidayItem,
+  IFavouriteLinkItem,
+  ISafetyTipItem,
+  ITeamOperatingPrincipleItem,
+  IVissionMissionItem,
+  ICorporateNewsItem,
+  IBroadcastItem,
+  IBusinessPlanItem,
+} from "../Services/BpclMrVSupportService";
+import ViewAllBusinessPlan from "./VIewAllBusinessPlan";
+import ViewAllWeeklyNotices from "./ViewAllWeeklyNotices";
+import ViewAllHolidayList from "./ViewAllHolidayList";
 
 import ViewAllNews from "./ViewAllNews";
 import ViewAllEvents from "./ViewAllEvents";
@@ -31,18 +56,17 @@ import ViewAllBroadcasts from "./ViewAllBroadcasts";
 import ViewAllFavouriteLinks from "./ViewAllFavouriteLinks";
 import ViewAllReckoners from "./ViewAllReckoners";
 
-
-
-import MrBroadcastimage from '../assets/MR-broadcast.png';
-import SafetyTipsimg from '../assets/safteytipesImage.png';
-import TeamOperatingPrinciplesimg from '../assets/teamoperatingprinciplesImage.png';
+import MrBroadcastimage from "../assets/MR-broadcast.png";
+import SafetyTipsimg from "../assets/safteytipesImage.png";
+import TeamOperatingPrinciplesimg from "../assets/teamoperatingprinciplesImage.png";
 
 const translations: any = {
   English: {
     safetyDashboard: "Safety Dashboard",
     successStories: "Success Stories",
     testimonials: "Testimonials",
-    mrAnnouncementsBroadcastsEventsNews: "MR - Announcements, Broadcasts & Events, News & Announcements",
+    mrAnnouncementsBroadcastsEventsNews:
+      "MR - Announcements, Broadcasts & Events, News & Announcements",
     newsAnnouncements: "News & Announcements",
     mrBroadcasts: "MR Broadcasts",
     mrEvents: "MR Events",
@@ -55,17 +79,19 @@ const translations: any = {
     favouriteLinks: "My Shortcuts",
     safetyTips: "Safety Tips",
     teamOperatingPrinciples: "Team Operating Principles",
-    lateralMovesholidaylistquicklinks: "Lateral Moves, Holiday List & Favourite Links",
+    lateralMovesholidaylistquicklinks:
+      "Lateral Moves, Holiday List & Favourite Links",
     businessUnits: "Business Units",
     reckoners: "Reckoners",
-    mrReports: "MR Reports"
+    mrReports: "MR Reports",
   },
 
   Hindi: {
     safetyDashboard: "सुरक्षा डैशबोर्ड",
     successStories: "सफलता की कहानियाँ",
     testimonials: "प्रशंसापत्र",
-    mrAnnouncementsBroadcastsEventsNews: "एमआर - घोषणाएँ, प्रसारण एवं कार्यक्रम, समाचार एवं घोषणाएँ",
+    mrAnnouncementsBroadcastsEventsNews:
+      "एमआर - घोषणाएँ, प्रसारण एवं कार्यक्रम, समाचार एवं घोषणाएँ",
     newsAnnouncements: "समाचार एवं घोषणाएँ",
     mrBroadcasts: "एमआर प्रसारण",
     mrEvents: "एमआर कार्यक्रम",
@@ -78,17 +104,19 @@ const translations: any = {
     favouriteLinks: "मेरे शॉर्टकट",
     safetyTips: "सुरक्षा सुझाव",
     teamOperatingPrinciples: "टीम संचालन सिद्धांत",
-    lateralMovesholidaylistquicklinks: "लेटरल मूव्स, छुट्टियों की सूची एवं त्वरित लिंक",
+    lateralMovesholidaylistquicklinks:
+      "लेटरल मूव्स, छुट्टियों की सूची एवं त्वरित लिंक",
     businessUnits: "बिजनेस यूनिट्स",
     reckoners: "रेकनर्स",
-    mrReports: "एमआर रिपोर्ट्स"
+    mrReports: "एमआर रिपोर्ट्स",
   },
 
   Marathi: {
     safetyDashboard: "सुरक्षा डॅशबोर्ड",
     successStories: "यशोगाथा",
     testimonials: "प्रशंसापत्र",
-    mrAnnouncementsBroadcastsEventsNews: "एमआर - घोषणा, प्रसारण व कार्यक्रम, बातम्या व घोषणा",
+    mrAnnouncementsBroadcastsEventsNews:
+      "एमआर - घोषणा, प्रसारण व कार्यक्रम, बातम्या व घोषणा",
     newsAnnouncements: "बातम्या व घोषणा",
     mrBroadcasts: "एमआर प्रसारण",
     mrEvents: "एमआर कार्यक्रम",
@@ -100,15 +128,14 @@ const translations: any = {
     favouriteLinks: "मेरे शॉर्टकट",
     safetyTips: "सुरक्षा सूचना",
     teamOperatingPrinciples: "टीम ऑपरेटिंग प्रिन्सिपल्स",
-    lateralMovesholidaylistquicklinks: "लेटरल मूव्ह्स, सुट्टी यादी व द्रुत दुवे",
+    lateralMovesholidaylistquicklinks:
+      "लेटरल मूव्ह्स, सुट्टी यादी व द्रुत दुवे",
 
     businessUnits: "व्यवसाय युनिट्स",
     reckoners: "रेकनर्स",
-    mrReports: "एमआर अहवाल"
-  }
+    mrReports: "एमआर अहवाल",
+  },
 };
-
-
 
 interface IVsupportState {
   directorCorner: any[];
@@ -162,17 +189,14 @@ interface IVsupportState {
   isEventPaused: boolean;
 }
 
-
-
-export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsupportState> {
-
-
-
+export default class Vsupport extends React.Component<
+  IBpclMrVSupportProps,
+  IVsupportState
+> {
   private _service!: BpclMrVSupportService;
   private menuContainerRef = React.createRef<HTMLDivElement>();
 
   constructor(props: IBpclMrVSupportProps) {
-
     super(props);
 
     this._service = new BpclMrVSupportService(props.context);
@@ -220,30 +244,23 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       showEventPreview: false,
       hoveredMenuId: undefined,
 
-
       showNewsPreview: false,
-
 
       // Broadcast preview
       showPreview: false,
       previewItem: undefined,
 
-
       isBroadcastPaused: false,
       isEventPaused: false,
 
       windowWidth: window.innerWidth,
-
     };
-
   }
 
   private getMenuTitle = (menu: INavigationMenuItem): string => {
-
     const language = localStorage.getItem("MRLanguage") || "English";
 
     switch (language) {
-
       case "Hindi":
         return menu.TitleHindi || menu.Title;
 
@@ -256,54 +273,34 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
   };
 
   private getWeekNumber(dateString: string): number {
-
     const date = new Date(dateString);
 
     const startOfYear = new Date(date.getFullYear(), 0, 1);
 
     const days = Math.floor(
-      (date.getTime() - startOfYear.getTime()) / (24 * 60 * 60 * 1000)
+      (date.getTime() - startOfYear.getTime()) / (24 * 60 * 60 * 1000),
     );
 
     return Math.ceil((days + startOfYear.getDay() + 1) / 7);
-
   }
 
   public componentDidMount(): void {
-    window.addEventListener(
-      "languageChanged",
-      this.handleLanguageChange
-    );
+    window.addEventListener("languageChanged", this.handleLanguageChange);
 
-    window.addEventListener(
-      "resize",
-      this.handleResize
-    );
+    window.addEventListener("resize", this.handleResize);
 
     void this.loadPageData();
   }
 
   public componentWillUnmount(): void {
-
-    window.removeEventListener(
-      "languageChanged",
-      this.handleLanguageChange
-    );
-    window.removeEventListener(
-      "resize",
-      this.handleResize
-    );
-
+    window.removeEventListener("languageChanged", this.handleLanguageChange);
+    window.removeEventListener("resize", this.handleResize);
   }
-
-
-
-
 
   private async loadSafely<T>(
     sectionName: string,
     request: Promise<T>,
-    fallback: T
+    fallback: T,
   ): Promise<T> {
     try {
       return await request;
@@ -320,68 +317,66 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
     void this.loadSafely(
       "Navigation Menu",
       this._service.getNavigationMenu(),
-      [] as INavigationMenuItem[]
-    ).then(navigationMenuItem => {
-      this.setState(
-        { navigationMenuItem },
-        () => this.splitMenus()
-      );
+      [] as INavigationMenuItem[],
+    ).then((navigationMenuItem) => {
+      this.setState({ navigationMenuItem }, () => this.splitMenus());
     });
 
     // PHASE 1: Only News, Broadcasts and Events control the loader.
     const criticalStart = performance.now();
 
     const [
-      // welcomeBanners, 
-      corporateNews, broadcasts, events] = await Promise.all([
+      // welcomeBanners,
+      corporateNews,
+      broadcasts,
+      events,
+    ] = await Promise.all([
+      // this.loadSafely(
+      //   "banner",
+      //   this._service.getWelcomeBanners(),
+      //   [] as IWelcomeBannerItem[]
+      // ),
 
-        // this.loadSafely(
-        //   "banner",
-        //   this._service.getWelcomeBanners(),
-        //   [] as IWelcomeBannerItem[]
-        // ),
-
-        this.loadSafely(
-          "Corporate News",
-          this._service.getCorporateNews(),
-          [] as ICorporateNewsItem[]
-        ),
-        this.loadSafely(
-          "Broadcasts",
-          this._service.getBroadcasts(),
-          [] as IBroadcastItem[]
-        ),
-        this.loadSafely(
-          "Events",
-          this._service.getEvents(),
-          [] as ICorporateNewsItem[]
-        )
-      ]);
+      this.loadSafely(
+        "Corporate News",
+        this._service.getCorporateNews(),
+        [] as ICorporateNewsItem[],
+      ),
+      this.loadSafely(
+        "Broadcasts",
+        this._service.getBroadcasts(),
+        [] as IBroadcastItem[],
+      ),
+      this.loadSafely(
+        "Events",
+        this._service.getEvents(),
+        [] as ICorporateNewsItem[],
+      ),
+    ]);
 
     this.setState({
       // welcomeBanners,
       corporateNews,
       broadcasts,
       events,
-      isLoading: false
+      isLoading: false,
     });
 
     console.log(
       "News, Broadcasts and Events loaded:",
       (performance.now() - criticalStart).toFixed(2),
-      "ms"
+      "ms",
     );
 
     console.log(
       "Initial loader duration:",
       (performance.now() - startTime).toFixed(2),
-      "ms"
+      "ms",
     );
 
     // PHASE 2: Load the rest without blocking the initial page.
     void this.loadRemainingSections();
   }
-
 
   private async loadRemainingSections(): Promise<void> {
     const backgroundStart = performance.now();
@@ -393,8 +388,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Safety Dashboard",
         this._service.getSafetyDashBoard(),
-        [] as ISafetyDashBoardItem[]
-      ).then(safetyDashBoard => {
+        [] as ISafetyDashBoardItem[],
+      ).then((safetyDashBoard) => {
         this.setState({ safetyDashBoard });
       }),
 
@@ -402,8 +397,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Success Stories",
         this._service.getSuccessStories(),
-        [] as ISuccessStoryItem[]
-      ).then(successStories => {
+        [] as ISuccessStoryItem[],
+      ).then((successStories) => {
         this.setState({ successStories });
       }),
 
@@ -411,8 +406,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Testimonials",
         this._service.getTestimonials(),
-        [] as ITestimonialItem[]
-      ).then(testimonials => {
+        [] as ITestimonialItem[],
+      ).then((testimonials) => {
         this.setState({ testimonials });
       }),
 
@@ -420,8 +415,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Quick Links",
         this._service.getQuickLinks(),
-        [] as IQuickLinkItem[]
-      ).then(quickLinks => {
+        [] as IQuickLinkItem[],
+      ).then((quickLinks) => {
         this.setState({ quickLinks });
       }),
 
@@ -429,8 +424,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Birthday Section",
         this._service.getEmployeeGreetings(),
-        [] as IEmployeeGreetingItem[]
-      ).then(employeeGreetings => {
+        [] as IEmployeeGreetingItem[],
+      ).then((employeeGreetings) => {
         this.setState({ employeeGreetings });
       }),
 
@@ -438,8 +433,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Reckoners",
         this._service.getReckoners(),
-        [] as IReckonerItem[]
-      ).then(reckoners => {
+        [] as IReckonerItem[],
+      ).then((reckoners) => {
         this.setState({ reckoners });
       }),
 
@@ -447,8 +442,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Weekly Notices",
         this._service.getWeeklyNotices(),
-        [] as IWeeklyNoticeItem[]
-      ).then(weeklyNotices => {
+        [] as IWeeklyNoticeItem[],
+      ).then((weeklyNotices) => {
         this.setState({ weeklyNotices });
       }),
 
@@ -456,8 +451,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Business Plan",
         this._service.getBusinessPlan(),
-        [] as IBusinessPlanItem[]
-      ).then(businessPlan => {
+        [] as IBusinessPlanItem[],
+      ).then((businessPlan) => {
         this.setState({ businessPlan });
       }),
 
@@ -465,8 +460,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Lateral Moves",
         this._service.getLateralMoves(),
-        [] as ILateralMoveItem[]
-      ).then(lateralMoves => {
+        [] as ILateralMoveItem[],
+      ).then((lateralMoves) => {
         this.setState({ lateralMoves });
       }),
 
@@ -474,8 +469,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Holidays",
         this._service.getHolidays(),
-        [] as IHolidayItem[]
-      ).then(holidays => {
+        [] as IHolidayItem[],
+      ).then((holidays) => {
         this.setState({ holidays });
       }),
 
@@ -483,8 +478,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Favourite Links",
         this._service.getFavouriteLinks(),
-        [] as IFavouriteLinkItem[]
-      ).then(favouriteLinks => {
+        [] as IFavouriteLinkItem[],
+      ).then((favouriteLinks) => {
         this.setState({ favouriteLinks });
       }),
 
@@ -492,8 +487,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Safety Tips",
         this._service.getSafetyTips(),
-        [] as ISafetyTipItem[]
-      ).then(safetyTips => {
+        [] as ISafetyTipItem[],
+      ).then((safetyTips) => {
         this.setState({ safetyTips });
       }),
 
@@ -501,8 +496,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Team Operating Principles",
         this._service.getTeamOperatingPrinciples(),
-        [] as ITeamOperatingPrincipleItem[]
-      ).then(teamOperatingPrinciples => {
+        [] as ITeamOperatingPrincipleItem[],
+      ).then((teamOperatingPrinciples) => {
         this.setState({ teamOperatingPrinciples });
       }),
 
@@ -510,8 +505,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Vision and Mission",
         this._service.getVissionMission(),
-        [] as IVissionMissionItem[]
-      ).then(vissionMission => {
+        [] as IVissionMissionItem[],
+      ).then((vissionMission) => {
         this.setState({ vissionMission });
       }),
 
@@ -519,10 +514,10 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       this.loadSafely(
         "Business Units",
         this._service.getBusinessUnits(),
-        [] as IBusinessUnit[]
-      ).then(businessUnits => {
+        [] as IBusinessUnit[],
+      ).then((businessUnits) => {
         this.setState({ businessUnits });
-      })
+      }),
     ];
 
     await Promise.all(tasks);
@@ -530,31 +525,25 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
     console.log(
       "All background sections loaded:",
       (performance.now() - backgroundStart).toFixed(2),
-      "ms"
+      "ms",
     );
   }
 
-
   private handleLanguageChange = (): void => {
-
     this.forceUpdate();
-
-  }
+  };
 
   private handleResize = (): void => {
     this.setState({
-      windowWidth: window.innerWidth
+      windowWidth: window.innerWidth,
     });
 
     this.splitMenus();
   };
 
   private splitMenus = (): void => {
-
-
-
     const parentMenus = this.state.navigationMenuItem.filter(
-      item => !item.ParentId
+      (item) => !item.ParentId,
     );
 
     const container = this.menuContainerRef.current;
@@ -580,8 +569,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
     document.body.appendChild(tempContainer);
 
-    parentMenus.forEach(menu => {
-
+    parentMenus.forEach((menu) => {
       const tempSpan = document.createElement("span");
 
       tempSpan.className = styles.menuItem;
@@ -593,33 +581,22 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       const menuWidth = tempSpan.offsetWidth + 10;
 
       if (usedWidth + menuWidth <= availableWidth) {
-
         visibleMenus.push(menu);
         usedWidth += menuWidth;
-
       } else {
-
         hiddenMenus.push(menu);
-
       }
 
       tempContainer.removeChild(tempSpan);
-
     });
-
 
     document.body.removeChild(tempContainer);
 
     this.setState({
       visibleMenus,
-      hiddenMenus
+      hiddenMenus,
     });
-
   };
-
-
-
-
 
   // private toggleBroadcast = (): void => {
   //   this.setState(prevState => ({
@@ -628,19 +605,18 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
   // };
 
   private toggleEvent = (): void => {
-    this.setState(prevState => ({
-      isEventPaused: !prevState.isEventPaused
+    this.setState((prevState) => ({
+      isEventPaused: !prevState.isEventPaused,
     }));
   };
 
   private handleSubmenuPosition = (
-    e: React.MouseEvent<HTMLDivElement>
+    e: React.MouseEvent<HTMLDivElement>,
   ): void => {
-
     const menu = e.currentTarget as HTMLElement;
 
     const submenu = menu.querySelector(
-      `.${styles.dropdownSubmenuMenu}`
+      `.${styles.dropdownSubmenuMenu}`,
     ) as HTMLElement;
 
     if (!submenu) return;
@@ -663,10 +639,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
     submenu.style.visibility = "";
   };
 
-
-
   public render(): React.ReactElement<IBpclMrVSupportProps> {
-
     const selectedLanguage = localStorage.getItem("MRLanguage") || "English";
     const t = translations[selectedLanguage];
 
@@ -702,7 +675,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showWeeklyNoticesPage: false
+              showWeeklyNoticesPage: false,
             })
           }
         />
@@ -714,7 +687,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showViewAllFavouriteLinksPage: false
+              showViewAllFavouriteLinksPage: false,
             })
           }
         />
@@ -727,13 +700,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showViewAllReckonersPage: false
+              showViewAllReckonersPage: false,
             })
           }
         />
       );
     }
-
 
     if (this.state.showLateralMovesPage) {
       return (
@@ -741,7 +713,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showLateralMovesPage: false
+              showLateralMovesPage: false,
             })
           }
         />
@@ -754,7 +726,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showHolidayListPage: false
+              showHolidayListPage: false,
             })
           }
         />
@@ -766,7 +738,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           {...this.props}
           onBack={() =>
             this.setState({
-              showBusinessPlanPage: false
+              showBusinessPlanPage: false,
             })
           }
         />
@@ -787,13 +759,10 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
       }, 0);
     };
 
-
-
-
     const isMobile = this.state.windowWidth <= 1024;
 
     const parentMenus = this.state.navigationMenuItem.filter(
-      item => !item.ParentId
+      (item) => !item.ParentId,
     );
 
     const mobileMenus = [...parentMenus];
@@ -802,33 +771,23 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
     const visibleMenus = this.state.visibleMenus;
     const hiddenMenus = this.state.hiddenMenus;
 
-    const getChildMenus = (
-      parentId: number
-    ): INavigationMenuItem[] => {
-
+    const getChildMenus = (parentId: number): INavigationMenuItem[] => {
       return this.state.navigationMenuItem.filter(
-        item => item.ParentId?.Id === parentId
+        (item) => item.ParentId?.Id === parentId,
       );
-
     };
 
-    const renderChildMenus = (
-      parentId: number
-    ): React.ReactNode => {
-
+    const renderChildMenus = (parentId: number): React.ReactNode => {
       const children = this.state.navigationMenuItem.filter(
-        item => item.ParentId?.Id === parentId
+        (item) => item.ParentId?.Id === parentId,
       );
 
-      return children.map(child => {
-
-        const subChildren =
-          this.state.navigationMenuItem.filter(
-            item => item.ParentId?.Id === child.Id
-          );
+      return children.map((child) => {
+        const subChildren = this.state.navigationMenuItem.filter(
+          (item) => item.ParentId?.Id === child.Id,
+        );
 
         if (subChildren.length === 0) {
-
           return (
             <NavDropdown.Item
               key={child.Id}
@@ -838,7 +797,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               {child.Title}
             </NavDropdown.Item>
           );
-
         }
 
         return (
@@ -855,53 +813,39 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               {child.Title}
             </a>
 
-            <div
-              className={styles.dropdownSubmenuMenu}
-            >
+            <div className={styles.dropdownSubmenuMenu}>
               {renderChildMenus(child.Id)}
             </div>
-
           </div>
         );
-
       });
-
     };
-
-
-
-
 
     return (
       <section>
         <Loader show={this.state.isLoading} />
         <Navbar sticky="top" className={styles.mainNavbar}>
           <Container fluid>
-
             <div className={styles.menuContainer}>
-
               {/* MOBILE MENU */}
               {isMobile ? (
                 <>
                   <div className={styles.mobileHeader}>
-                    <h5 className={styles.mobileHeaderText}>
-                      Vsupport
-                    </h5>
+                    <h5 className={styles.mobileHeaderText}>Vsupport</h5>
 
                     <button
                       type="button"
                       className={styles.hamburgerBtn}
                       onClick={() =>
-                        this.setState(prevState => ({
-                          showOverflowMenus: !prevState.showOverflowMenus
+                        this.setState((prevState) => ({
+                          showOverflowMenus: !prevState.showOverflowMenus,
                         }))
                       }
                     >
                       <i
-                        className={`bi ${this.state.showOverflowMenus
-                          ? "bi-x-lg"
-                          : "bi-list"
-                          }`}
+                        className={`bi ${
+                          this.state.showOverflowMenus ? "bi-x-lg" : "bi-list"
+                        }`}
                       />
                     </button>
                   </div>
@@ -909,14 +853,11 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                   {this.state.showOverflowMenus && (
                     <div className={styles.mobileMenu}>
                       <Nav className={styles.mobileMenuNav}>
-
-                        {mobileMenus.map(parentMenu => {
-
+                        {mobileMenus.map((parentMenu) => {
                           const childMenus = getChildMenus(parentMenu.Id);
 
                           return (
                             <div key={parentMenu.Id}>
-
                               <Nav.Link
                                 href={parentMenu.MenuUrl?.Url || "#"}
                                 className={styles.menuItem}
@@ -925,11 +866,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               </Nav.Link>
 
                               {childMenus.length > 0 && (
-
                                 <div style={{ paddingLeft: "20px" }}>
-
-                                  {childMenus.map(child => (
-
+                                  {childMenus.map((child) => (
                                     <Nav.Link
                                       key={child.Id}
                                       href={child.MenuUrl?.Url || "#"}
@@ -937,18 +875,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     >
                                       • {this.getMenuTitle(child)}
                                     </Nav.Link>
-
                                   ))}
-
                                 </div>
-
                               )}
-
                             </div>
                           );
-
                         })}
-
                       </Nav>
                     </div>
                   )}
@@ -956,19 +888,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               ) : (
                 <>
                   {/* DESKTOP MENU */}
-                  <div
-                    className={styles.firstRow}
-                    ref={this.menuContainerRef}
-                  >
-
+                  <div className={styles.firstRow} ref={this.menuContainerRef}>
                     <Nav className={styles.menuNav}>
-
-                      {visibleMenus.map(parentMenu => {
-
+                      {visibleMenus.map((parentMenu) => {
                         const childMenus = getChildMenus(parentMenu.Id);
 
                         if (childMenus.length > 0) {
-
                           return (
                             // <NavDropdown
                             //   key={parentMenu.Id}
@@ -981,10 +906,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               id={`menu-${parentMenu.Id}`}
                               title={this.getMenuTitle(parentMenu)}
                               // className={styles.menuDropdown}
-                              className={`${styles.menuDropdown} ${parentMenu.Id === visibleMenus[visibleMenus.length - 1].Id
-                                ? styles.lastDropdown
-                                : ""
-                                }`}
+                              className={`${styles.menuDropdown} ${
+                                parentMenu.Id ===
+                                visibleMenus[visibleMenus.length - 1].Id
+                                  ? styles.lastDropdown
+                                  : ""
+                              }`}
                               show={this.state.hoveredMenuId === parentMenu.Id}
                               onMouseEnter={() =>
                                 this.setState({ hoveredMenuId: parentMenu.Id })
@@ -1008,106 +935,93 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             {this.getMenuTitle(parentMenu)}
                           </Nav.Link>
                         );
-
                       })}
-
                     </Nav>
 
                     {hiddenMenus.length > 0 && (
-
                       <button
                         type="button"
                         className={styles.chevronBtn}
                         onClick={() =>
-                          this.setState(prev => ({
-                            showOverflowMenus: !prev.showOverflowMenus
+                          this.setState((prev) => ({
+                            showOverflowMenus: !prev.showOverflowMenus,
                           }))
                         }
                       >
                         <i
-                          className={`bi ${this.state.showOverflowMenus
-                            ? "bi-chevron-up"
-                            : "bi-chevron-down"
-                            }`}
+                          className={`bi ${
+                            this.state.showOverflowMenus
+                              ? "bi-chevron-up"
+                              : "bi-chevron-down"
+                          }`}
                         />
                       </button>
-
                     )}
-
                   </div>
 
-                  {this.state.showOverflowMenus &&
-                    hiddenMenus.length > 0 && (
+                  {this.state.showOverflowMenus && hiddenMenus.length > 0 && (
+                    <div className={styles.secondRow}>
+                      <Nav className={styles.secondMenuNav}>
+                        {hiddenMenus.map((parentMenu) => {
+                          const childMenus = getChildMenus(parentMenu.Id);
 
-                      <div className={styles.secondRow}>
-
-                        <Nav className={styles.secondMenuNav}>
-
-                          {hiddenMenus.map(parentMenu => {
-
-                            const childMenus = getChildMenus(parentMenu.Id);
-
-                            if (childMenus.length > 0) {
-
-                              return (
-                                // <NavDropdown
-                                //   key={parentMenu.Id}
-                                //   title={this.getMenuTitle(parentMenu)}
-                                //   id={`hidden-${parentMenu.Id}`}
-                                //   className={styles.menuDropdown}
-                                // >
-                                <NavDropdown
-                                  key={parentMenu.Id}
-                                  id={`hidden-${parentMenu.Id}`}
-                                  title={this.getMenuTitle(parentMenu)}
-                                  className={styles.menuDropdown}
-                                  show={this.state.hoveredMenuId === parentMenu.Id}
-                                  onMouseEnter={() =>
-                                    this.setState({ hoveredMenuId: parentMenu.Id })
-                                  }
-                                  onMouseLeave={() =>
-                                    this.setState({ hoveredMenuId: undefined })
-                                  }
-                                >
-                                  {renderChildMenus(parentMenu.Id)}
-                                </NavDropdown>
-                              );
-                            }
-
+                          if (childMenus.length > 0) {
                             return (
-                              <Nav.Link
+                              // <NavDropdown
+                              //   key={parentMenu.Id}
+                              //   title={this.getMenuTitle(parentMenu)}
+                              //   id={`hidden-${parentMenu.Id}`}
+                              //   className={styles.menuDropdown}
+                              // >
+                              <NavDropdown
                                 key={parentMenu.Id}
-                                href={parentMenu.MenuUrl?.Url || "#"}
-                                target="_blank"
-                                className={styles.menuItem}
+                                id={`hidden-${parentMenu.Id}`}
+                                title={this.getMenuTitle(parentMenu)}
+                                className={styles.menuDropdown}
+                                show={
+                                  this.state.hoveredMenuId === parentMenu.Id
+                                }
+                                onMouseEnter={() =>
+                                  this.setState({
+                                    hoveredMenuId: parentMenu.Id,
+                                  })
+                                }
+                                onMouseLeave={() =>
+                                  this.setState({ hoveredMenuId: undefined })
+                                }
                               >
-                                {this.getMenuTitle(parentMenu)}
-                              </Nav.Link>
+                                {renderChildMenus(parentMenu.Id)}
+                              </NavDropdown>
                             );
+                          }
 
-                          })}
-
-                        </Nav>
-
-                      </div>
-
-                    )}
+                          return (
+                            <Nav.Link
+                              key={parentMenu.Id}
+                              href={parentMenu.MenuUrl?.Url || "#"}
+                              target="_blank"
+                              className={styles.menuItem}
+                            >
+                              {this.getMenuTitle(parentMenu)}
+                            </Nav.Link>
+                          );
+                        })}
+                      </Nav>
+                    </div>
+                  )}
                 </>
               )}
-
             </div>
-
           </Container>
         </Navbar>
 
         <Container fluid className="px-4">
-
           {/* -----------First Row------- */}
 
           {/* ================= new design section 1 ================= */}
 
           <Row className="mt-4">
-            <Col>
+            <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
               <div>
                 {/* ----------newsannonuncements----------- */}
                 <div className={styles.newsannounceBanner}>
@@ -1120,7 +1034,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       style={{ cursor: "pointer" }}
                       onClick={() => {
                         this.setState({
-                          showViewAllNewsPage: true
+                          showViewAllNewsPage: true,
                         });
                       }}
                     >
@@ -1150,30 +1064,28 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                 window.open(item.ImageUrl, "_blank");
                               }
                             }}
-
                           >
-                            <img
-                              src={item.ImageUrl}
-                              alt={item.Title}
-
-
-                            />
+                            <img src={item.ImageUrl} alt={item.Title} />
 
                             <div className={styles.contentDiv}>
                               <div className={styles.announceContent}>
-                                <h3 className={styles.newsTitle} ref={handleTitleRef(item.Title)}>{item.Title}</h3>
+                                <h3
+                                  className={styles.newsTitle}
+                                  ref={handleTitleRef(item.Title)}
+                                >
+                                  {item.Title}
+                                </h3>
 
                                 <h6>
-                                  {new Date(item.PublishedDate).toLocaleDateString("en-IN", {
+                                  {new Date(
+                                    item.PublishedDate,
+                                  ).toLocaleDateString("en-IN", {
                                     month: "long",
                                     year: "numeric",
                                   })}
                                 </h6>
                               </div>
                             </div>
-
-
-
                           </div>
                         </Carousel.Item>
                       ))}
@@ -1185,17 +1097,19 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
             {/* ----------newsannonuncements Ends----------- */}
 
             {/* ----------safetydashboard and MR businessPlan----------- */}
-            <Col>
+            <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
               {/* safetydashboard */}
               <Col>
                 <div>
-                  {this.state.activeTab === "safetydashboard" && (
-                    this.state.safetyDashBoard.length > 0 ? (
+                  {this.state.activeTab === "safetydashboard" &&
+                    (this.state.safetyDashBoard.length > 0 ? (
                       (() => {
                         const latestItem = this.state.safetyDashBoard[0];
 
                         const formattedDate = latestItem.AFDaysDate
-                          ? new Date(latestItem.AFDaysDate).toLocaleDateString("en-GB")
+                          ? new Date(latestItem.AFDaysDate).toLocaleDateString(
+                              "en-GB",
+                            )
                           : "";
 
                         return (
@@ -1204,11 +1118,10 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               <h4>{t.safetyDashboard}</h4>
                             </div>
 
-
                             <div className={styles.staticHighlights}>
-
-
-                              <div className={`${styles.staticHighCard} col-5 sm-12`}>
+                              <div
+                                className={`${styles.staticHighCard} col-5 sm-12`}
+                              >
                                 <img
                                   src={GoldShild}
                                   className={styles.staticImg}
@@ -1220,13 +1133,17 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     {latestItem.AFDCount} Days
                                   </h4>
 
-                                  <p className={styles.staticDescription}>
+                                  <p
+                                    className={`${styles.staticDescription} mb-0`}
+                                  >
                                     Accident Free Days
                                   </p>
                                 </div>
                               </div>
 
-                              <div className={`${styles.staticHighCard} col-7 sm-12`}>
+                              <div
+                                className={`${styles.staticHighCard} col-7 sm-12`}
+                              >
                                 <img
                                   src={Savemoney}
                                   className={styles.staticImg}
@@ -1238,12 +1155,13 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     {latestItem.AFManHours} Million Manhours
                                   </h4>
 
-                                  <p className={styles.staticDescription}>
+                                  <p
+                                    className={`${styles.staticDescription} mb-0`}
+                                  >
                                     Without Any Accident As On {formattedDate}
                                   </p>
                                 </div>
                               </div>
-
                             </div>
                           </div>
                         );
@@ -1252,8 +1170,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       <div className={styles.noDataWrapper}>
                         <p className={styles.noDataText}>No data to display</p>
                       </div>
-                    )
-                  )}
+                    ))}
                 </div>
               </Col>
               {/* MR Broadcasts */}
@@ -1269,7 +1186,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       style={{ cursor: "pointer" }}
                       onClick={() => {
                         this.setState({
-                          showBroadcastPage: true
+                          showBroadcastPage: true,
                         });
                       }}
                     >
@@ -1288,7 +1205,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             display: "flex",
                             alignItems: "center",
                             textDecoration: "none",
-                            color: "inherit"
+                            color: "inherit",
                           }}
                           onClick={(e) => {
                             if (!item.FileUrl) {
@@ -1316,14 +1233,12 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                   )}
                 </div>
               </Col>
-
             </Col>
 
             {/* ----------safetydashboard and MR businessPlan Ends----------- */}
 
-
             {/* ---------- Quick Links ---------- */}
-            <Col xs={12} sm={6} md={3}>
+            <Col className="mt-lg-0 mt-3 col-lg-3 col-md-12 col-sm-6 col-12">
               <div>
                 <div className={styles.sideCard}>
                   <div className={styles.bannerTitlelight}>
@@ -1339,11 +1254,11 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                     >
                       See All
                     </a> */}
-
                   </div>
 
                   <div className={styles.quickLinksList}>
-                    {this.state.quickLinks && this.state.quickLinks.length > 0 ? (
+                    {this.state.quickLinks &&
+                    this.state.quickLinks.length > 0 ? (
                       this.state.quickLinks.map((item) => (
                         <a
                           key={item.Id}
@@ -1357,8 +1272,10 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               <img
                                 src={item.ImageUrl}
                                 alt={item.Title}
-                                width="40"
-                                height="40"
+                                // width="40"
+                                // height="40"
+                                width="35"
+                                height="35"
                               />
                             ) : (
                               <i className="bi bi-stars" />
@@ -1370,9 +1287,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       ))
                     ) : (
                       <div className={styles.noDataWrapper}>
-                        <p className={styles.noDataText}>
-                          No data to display
-                        </p>
+                        <p className={styles.noDataText}>No data to display</p>
                       </div>
                     )}
                   </div>
@@ -1380,8 +1295,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               </div>
             </Col>
             {/* ---------- Quick Links Ends ---------- */}
-
-
           </Row>
 
           {/* -------------------First Row ENds------------------- */}
@@ -1390,13 +1303,15 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           <Row className="mt-3">
             {/* <!-- ========== Start weekly notices Section ========== --> */}
 
-            <Col xs={12} sm={6} md={3}>
+            <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
                 <Card className={styles.rowTwoCard}>
                   <Card.Header
                     className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
                   >
-                    <h3 className={styles.weeklyNoticeHeader}>{t.weeklyNotices}</h3>
+                    <h3 className={styles.weeklyNoticeHeader}>
+                      {t.weeklyNotices}
+                    </h3>
                     {this.state.weeklyNotices.length > 0 && (
                       <a
                         className={styles.weeklyNoticesViewmore}
@@ -1411,11 +1326,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       </a>
                     )}
                   </Card.Header>
-                  <Card.Body className="px-2 py-2">
-
-
+                  <Card.Body className="px-2 pb-2 pt-0">
                     {this.state.weeklyNotices &&
-                      this.state.weeklyNotices.length > 0 ? (
+                    this.state.weeklyNotices.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1464,8 +1377,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                   >
                                     {item.Title}
                                   </p>
-
-
                                 </div>
                               </div>
                             </div>
@@ -1484,7 +1395,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
             {/* <!-- ========== End weekly notices Section ========== --> */}
 
             {/* <!-- ========== Start MR Reports Section ========== --> */}
-            <Col xs={12} sm={6} md={3}>
+            {/* <Col xs={12} sm={6} md={3} className="mt-md-0  mt-3"> */}
+            <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
                 <Card className={styles.rowTwoCard}>
                   <Card.Header
@@ -1506,9 +1418,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                       </a>
                     )}
                   </Card.Header>
-                  <Card.Body className="px-2 py-2">
+                  <Card.Body className="px-2 pb-2 pt-0">
                     {this.state.businessPlan &&
-                      this.state.businessPlan.length > 0 ? (
+                    this.state.businessPlan.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1552,8 +1464,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     >
                                       {item.Title}
                                     </p>
-
-
                                   </div>
                                 </div>
                               </div>
@@ -1573,7 +1483,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
             {/* <!-- ========== End MR Reports Section ========== --> */}
 
             {/* ---------- Start Reckoners Section ---------- */}
-            <Col xs={12} sm={6} md={3}>
+            {/* <Col xs={12} sm={6} md={3} className="mt-md-0  mt-3"> */}
+            <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
                 <Card className={styles.rowTwoCard}>
                   <Card.Header
@@ -1593,7 +1504,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                     </a>
                   </Card.Header>
 
-                  <Card.Body>
+                  <Card.Body className="px-2 pb-2 pt-2">
                     <div className={styles.reckonersListArea}>
                       {this.state.reckoners.length > 0 ? (
                         this.state.reckoners.map((item) => (
@@ -1606,7 +1517,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             style={{
                               textDecoration: "none",
                               color: "inherit",
-                              cursor: item.RedirectURL?.Url ? "pointer" : "default"
+                              cursor: item.RedirectURL?.Url
+                                ? "pointer"
+                                : "default",
                             }}
                             onClick={(e) => {
                               if (!item.RedirectURL?.Url) {
@@ -1615,7 +1528,11 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             }}
                           >
                             <span>
-                              <i className={item.IconClass || "bi bi-window-stack"} />
+                              <i
+                                className={
+                                  item.IconClass || "bi bi-window-stack"
+                                }
+                              />
                               {item.Title}
                             </span>
 
@@ -1638,7 +1555,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
             {/* <!-- ========== Start My Shortcuts Section ========== --> */}
 
-            <Col xs={12} sm={6} md={3}>
+            {/* <Col xs={12} sm={6} md={3} className="mt-md-0  mt-3"> */}
+            <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
                 <Card className={styles.rowTwoCard}>
                   <Card.Header
@@ -1659,7 +1577,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                     </a>
                   </Card.Header>
 
-                  <Card.Body>
+                  <Card.Body className="px-2 pb-2 pt-2">
                     <div className={styles.reckonersListArea}>
                       {this.state.favouriteLinks.length > 0 ? (
                         this.state.favouriteLinks.slice(0, 3).map((item) => (
@@ -1672,7 +1590,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             style={{
                               textDecoration: "none",
                               color: "inherit",
-                              cursor: item.RedirectURL?.Url ? "pointer" : "default",
+                              cursor: item.RedirectURL?.Url
+                                ? "pointer"
+                                : "default",
                             }}
                             onClick={(e) => {
                               if (!item.RedirectURL?.Url) {
@@ -1682,11 +1602,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                           >
                             <span>
                               {/* <i className="bi bi-link-45deg me-2" /> */}
-                              <img
-                                src={ShortcutIcon}
-                                width="30"
-                                height="30"
-                              />
+                              <img src={ShortcutIcon} width="30" height="30" />
                               {item.Title}
                             </span>
 
@@ -1695,7 +1611,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                         ))
                       ) : (
                         <div className={styles.noDataWrapper}>
-                          <p className={styles.noDataText}>No data to display</p>
+                          <p className={styles.noDataText}>
+                            No data to display
+                          </p>
                         </div>
                       )}
                     </div>
@@ -1712,20 +1630,19 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
           {/* -------------Safety tips and Team Operating Principles ----------- */}
 
-
           <Row className="mt-3">
             {/* safety tips */}
-            <Col className='mt-2'>
+            <Col className="mt-2">
               <div className={styles.SafetyTipsCarouselSection}>
                 <Card className={styles.SafetyTipsCarouselSectionCard}>
-                  <Card.Header className={styles.SafetyTipsCarouselSectionHeader}>
-                    <h3 className={styles.title}>
-                      {t.safetyTips}
-                    </h3>
+                  <Card.Header
+                    className={styles.SafetyTipsCarouselSectionHeader}
+                  >
+                    <h3 className={styles.title}>{t.safetyTips}</h3>
                   </Card.Header>
                   <Card.Body>
                     {this.state.safetyTips &&
-                      this.state.safetyTips.length > 0 ? (
+                    this.state.safetyTips.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1742,7 +1659,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                   window.open(
                                     item.FileUrl,
                                     "_blank",
-                                    "noopener,noreferrer"
+                                    "noopener,noreferrer",
                                   );
                                 }
                               }}
@@ -1763,10 +1680,14 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     ref={(el) => {
                                       if (el) {
                                         setTimeout(() => {
-                                          const isOverflowing = el.scrollHeight > el.clientHeight;
+                                          const isOverflowing =
+                                            el.scrollHeight > el.clientHeight;
 
                                           if (isOverflowing) {
-                                            el.setAttribute("title", el.innerText);
+                                            el.setAttribute(
+                                              "title",
+                                              el.innerText,
+                                            );
                                           } else {
                                             el.removeAttribute("title");
                                           }
@@ -1792,17 +1713,19 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               </div>
             </Col>
             {/* team operating */}
-            <Col className='mt-2'>
+            <Col className="mt-2">
               <div className={styles.SafetyTipsCarouselSection}>
                 <Card className={styles.SafetyTipsCarouselSectionCard}>
-                  <Card.Header className={styles.SafetyTipsCarouselSectionHeader}>
+                  <Card.Header
+                    className={styles.SafetyTipsCarouselSectionHeader}
+                  >
                     <h3 className={styles.title}>
                       {t.teamOperatingPrinciples}
                     </h3>
                   </Card.Header>
                   <Card.Body>
                     {this.state.teamOperatingPrinciples &&
-                      this.state.teamOperatingPrinciples.length > 0 ? (
+                    this.state.teamOperatingPrinciples.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1816,7 +1739,11 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                               onClick={(e) => {
                                 e.preventDefault();
                                 if (item.FileUrl) {
-                                  window.open(item.FileUrl, "_blank", "noopener,noreferrer");
+                                  window.open(
+                                    item.FileUrl,
+                                    "_blank",
+                                    "noopener,noreferrer",
+                                  );
                                 }
                               }}
                               className="text-decoration-none"
@@ -1836,10 +1763,14 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                     ref={(el) => {
                                       if (el) {
                                         setTimeout(() => {
-                                          const isOverflowing = el.scrollHeight > el.clientHeight;
+                                          const isOverflowing =
+                                            el.scrollHeight > el.clientHeight;
 
                                           if (isOverflowing) {
-                                            el.setAttribute("title", el.innerText);
+                                            el.setAttribute(
+                                              "title",
+                                              el.innerText,
+                                            );
                                           } else {
                                             el.removeAttribute("title");
                                           }
@@ -1866,7 +1797,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
             </Col>
           </Row>
 
-
           {/* -------------Safety tips and Team Operating Principles Ends ----------- */}
 
           {/* ================= 3th row Ends================= */}
@@ -1876,7 +1806,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
           <Row className={` ${styles.blueBg} py-5 px-3 my-4`}>
             {/* <!-- ========== Start MR Events Section ========== --> */}
 
-            <Col>
+            <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -1948,9 +1878,9 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                                 <img
                                   src={item.ImageUrl}
                                   alt={item.Title}
-                                // onError={(e) => {
-                                //   e.currentTarget.src = "/SiteAssets/default-event.jpg";
-                                // }}
+                                  // onError={(e) => {
+                                  //   e.currentTarget.src = "/SiteAssets/default-event.jpg";
+                                  // }}
                                 />
 
                                 <div className={styles.eventContent}>
@@ -1997,7 +1927,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
             {/* <!-- ========== Start Lateral Moves Section ========== --> */}
 
-            <Col>
+            <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -2021,7 +1951,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                   <div className={styles.portalInfoCard}>
                     <div className={styles.portalListArea}>
                       {this.state.lateralMoves &&
-                        this.state.lateralMoves.length > 0 ? (
+                      this.state.lateralMoves.length > 0 ? (
                         this.state.lateralMoves.map((item) => (
                           <div
                             key={item.Id}
@@ -2068,12 +1998,14 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
             {/* <!-- ========== Start Success Stories Section ========== --> */}
 
-            <Col xs={12} sm={6} md={3}>
+            <Col className="mt-lg-0 mt-3 col-lg-3 col-md-12 col-sm-6 col-12">
               <Card className={styles.rowFourthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
                 >
-                  <h3 className={styles.weeklyNoticeHeader}>{t.successStories}</h3>
+                  <h3 className={styles.weeklyNoticeHeader}>
+                    {t.successStories}
+                  </h3>
                   {/* <a
                     className={styles.weeklyNoticesViewmore}
                     style={{ cursor: "pointer" }}
@@ -2123,72 +2055,77 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
 
           {/* -------------Vision, Mission and Testimonials----------------- */}
 
-
-          <Row className="mt-3">
-            <Col md={9}>
-              <div className={styles.missionContentSection}>
-                {this.state.vissionMission &&
-                  this.state.vissionMission.length > 0 ? (
-                  <Row>
-                    {this.state.vissionMission.map((item) => (
-                      <Col md={6} sm={6} xs={12} key={item.Id}>
-                        <Card className={styles.rowFifthCard}>
-                          <Card.Header
-                            className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white border-0`}
-                          >
-                            <h3 className={styles.weeklyNoticeHeader}>{localStorage.getItem("MRLanguage") === "Hindi"
+          <Row className="mt-3 g-3">
+            <Col xs={12} sm={12} md={12} lg={9}>
+              {/* <div className={styles.missionContentSection}> */}
+              {this.state.vissionMission &&
+              this.state.vissionMission.length > 0 ? (
+                <Row>
+                  {this.state.vissionMission.map((item) => (
+                    <Col
+                      md={6}
+                      sm={6}
+                      xs={12}
+                      key={item.Id}
+                      className="mt-md-0  mt-3"
+                    >
+                      <Card className={styles.rowFifthCard}>
+                        <Card.Header
+                          className={`${styles.customCardHeader} d-flex justify-content-between align-items-center `}
+                        >
+                          <h3 className={styles.weeklyNoticeHeader}>
+                            {localStorage.getItem("MRLanguage") === "Hindi"
                               ? item.TitleHindi || item.VMTitle
                               : localStorage.getItem("MRLanguage") === "Marathi"
                                 ? item.TitleMarathi || item.VMTitle
-                                : item.VMTitle}</h3>
+                                : item.VMTitle}
+                          </h3>
+                        </Card.Header>
+                        <Card.Body className="ps-1 py-0 align-content-center">
+                          <div className={styles.missionContent}>
+                            {item.ImageUrl && (
+                              <img
+                                src={item.ImageUrl}
+                                alt={item.VMTitle}
+                                width={90}
+                              />
+                            )}
 
+                            <p
+                              className={styles.desc}
+                              style={{ WebkitLineClamp: 5 }}
+                              ref={(el) => {
+                                if (el) {
+                                  setTimeout(() => {
+                                    const isOverflowing =
+                                      el.scrollHeight > el.clientHeight;
 
-                          </Card.Header>
-                          <Card.Body className='pt-0'>
-                            <div className={styles.missionContent}>
-                              {item.ImageUrl && (
-
-                                <img
-                                  src={item.ImageUrl}
-                                  alt={item.VMTitle}
-                                  width={60}
-                                />
-                              )}
-
-                              <p
-                                className={styles.desc}
-                                style={{ WebkitLineClamp: 4 }}
-                                ref={(el) => {
-                                  if (el) {
-                                    setTimeout(() => {
-                                      const isOverflowing = el.scrollHeight > el.clientHeight;
-
-                                      if (isOverflowing) {
-                                        el.setAttribute("title", el.innerText);
-                                      } else {
-                                        el.removeAttribute("title");
-                                      }
-                                    }, 0);
-                                  }
-                                }}
-                              >
-                                {item.VMDescription}
-                              </p>
-                            </div>
-                          </Card.Body>
-                        </Card>
-                      </Col>
-                    ))}
-                  </Row>
-                ) : (
-                  <div className={styles.noDataWrapper}>
-                    <p className={styles.noDataText}>No data to display</p>
-                  </div>
-                )}
-              </div>
+                                    if (isOverflowing) {
+                                      el.setAttribute("title", el.innerText);
+                                    } else {
+                                      el.removeAttribute("title");
+                                    }
+                                  }, 0);
+                                }
+                              }}
+                            >
+                              {item.VMDescription}
+                            </p>
+                          </div>
+                        </Card.Body>
+                      </Card>
+                    </Col>
+                  ))}
+                </Row>
+              ) : (
+                <div className={styles.noDataWrapper}>
+                  <p className={styles.noDataText}>No data to display</p>
+                </div>
+              )}
+              {/* </div> */}
             </Col>
 
-            <Col md={3}>
+            <Col xs={12} sm={12} md={12} lg={3}>
               <Card className={styles.rowFifthCard}>
                 <Card.Header
                   className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
@@ -2196,7 +2133,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                   <h3 className={styles.weeklyNoticeHeader}>Testimonials</h3>
                 </Card.Header>
                 <Card.Body className="p-0">
-                  {(this.state.testimonials.length > 0 ? (
+                  {this.state.testimonials.length > 0 ? (
                     <Carousel
                       className={styles.customCarousel}
                       controls={false}
@@ -2225,21 +2162,17 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                     <div className={styles.noDataWrapper}>
                       <p className={styles.noDataText}>No data to display</p>
                     </div>
-                  ))}
+                  )}
                 </Card.Body>
               </Card>
             </Col>
-
           </Row>
-
 
           {/* -------------Vision, Mission and Testimonials Ends----------------- */}
 
           {/* -----------------5th Row Ends-------------- */}
 
           {/* ================= new design section 1 ends ================= */}
-
-
 
           {/* ================= WELCOME BANNER    need to remove ================= */}
           {/* <div >
@@ -2274,13 +2207,6 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
             )}
           </div> */}
 
-
-
-
-
-
-
-
           {/* ---------------- Business Units ---------------- */}
 
           <Row>
@@ -2291,7 +2217,7 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                 </h4>
 
                 {this.state.businessUnits &&
-                  this.state.businessUnits.length > 0 ? (
+                this.state.businessUnits.length > 0 ? (
                   <div className={styles.marqueeWrapper}>
                     <div className={styles.marqueeTrack}>
                       {[
@@ -2311,25 +2237,19 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
                             }}
                             onClick={() => {
                               if (item.RedirectURL?.Url) {
-                                window.open(
-                                  item.RedirectURL.Url,
-                                  "_blank"
-                                );
+                                window.open(item.RedirectURL.Url, "_blank");
                               }
                             }}
                           >
                             <img
                               src={
-                                item.ImageUrl
-                                  ? item.ImageUrl
-                                  : NewsAnnouncement
+                                item.ImageUrl ? item.ImageUrl : NewsAnnouncement
                               }
                               alt={item.BUTitle}
                               className={styles.unitImage}
                               onError={(e) => {
-                                (
-                                  e.target as HTMLImageElement
-                                ).src = NewsAnnouncement;
+                                (e.target as HTMLImageElement).src =
+                                  NewsAnnouncement;
                               }}
                             />
 
@@ -2351,14 +2271,8 @@ export default class Vsupport extends React.Component<IBpclMrVSupportProps, IVsu
               </div>
             </Col>
           </Row>
-
-
-
-
-
-
         </Container>
-      </section >
+      </section>
     );
   }
 }

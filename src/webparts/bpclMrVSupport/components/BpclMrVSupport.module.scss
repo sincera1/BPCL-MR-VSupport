@@ -58,7 +58,7 @@
 .mainNavbar {
   background: #0052cc;
   border-bottom: 1px solid #ddd;
-  padding: 0;
+  padding: inherit !important;
 }
 
 .menuContainer {
@@ -87,11 +87,8 @@
 
 .menuDropdown {
   white-space: nowrap;
-}
-
-.menuDropdown {
-  white-space: nowrap;
   position: relative;
+  padding: 8px 0px;
 }
 
 .menuDropdown :global(.dropdown-toggle) {
@@ -129,7 +126,7 @@
 
 .menuDropdown {
   :global(.dropdown-menu) {
-    margin-top: -5px !important;
+    margin-top: 0px !important;
   }
 }
 
@@ -909,7 +906,8 @@
   flex-direction: column;
   box-shadow: 0 4px 16px rgba(0, 48, 120, 0.08);
   // margin-top: 20px; for new design, removed margin-top
-  height: 380px; // feedback
+  // height: 380px;
+  height: 312px; // feedback 3
   overflow: hidden; // for new design, added overflow hidden to remove scroll bar
 }
 
@@ -961,8 +959,11 @@
 }
 
 .staticImg {
-  width: 60px;
-  height: 60px;
+  // width: 60px;
+  // height: 60px;
+  width: 40px;
+  height: 40px;
+
   object-fit: contain;
   border-radius: 12px;
   margin-bottom: 12px;
@@ -1251,7 +1252,8 @@
   // transition: 0.3s ease;
   width: fit-content;
   text-decoration: none;
-  margin-bottom: 16px; //feedback
+  // margin-bottom: 16px;
+  margin-bottom: 13px;
 
   &:hover {
     // transform: translateX(4px);
@@ -1487,7 +1489,8 @@
 /* Image section */
 .newsannounceBanner .slide img {
   width: 100%;
-  height: 267px; //feedback
+  // height: 267px;
+  height: 200px; // feedback 3
   object-fit: fill;
 }
 
@@ -1928,10 +1931,9 @@
 // }
 
 .missionContent {
-  // margin-top: 12px;
-  // display: flex;
+  display: flex;
   align-items: center;
-  // gap: 10px;
+  gap: 6px;
 }
 
 .missionContent .titleText {
@@ -1956,6 +1958,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-top: 5px;
+  line-height: 21px;
 }
 
 // .missionContentSection :global(.swiper-slide) {
@@ -3735,17 +3738,22 @@
   padding: 0px 16px 0px 16px;
   background: #fff;
   border-radius: 10px; // changed from 18px to 10px for
-  height: 160px; //feedback
+  // height: 160px;
+  height: 135px; // feedback 3
   box-shadow: 0 4px 16px rgba(0, 48, 120, 0.08);
-  margin-top: 20px;
+  // margin-top: 20px;
+  margin-top: 15px; // feedback 3
   overflow: hidden;
   border: 1px solid #0000000a;
 }
 
 .mrbroadcastContent {
   border-bottom: 1px solid #e8e8e8;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  // padding-bottom: 10px;
+  // margin-bottom: 10px;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+
   display: flex;
   align-items: center;
   gap: 12px;
@@ -4014,7 +4022,7 @@
   }
 }
 .rowTwoCard {
-  height: 192px !important;
+  height: 182px !important; //feedback 3
   border-radius: 10px !important;
   box-shadow: 0 11px 14px 0 #00347a14;
   overflow: hidden;
@@ -4145,7 +4153,10 @@
   overflow-wrap: anywhere;
 }
 .customCardHeader {
-  border-bottom: 1px solid #e0e0e069 !important;
+  // border-bottom: 1px solid #e0e0e069 !important;
+  background: #dbe4ff !important;
+  border: 1px solid #0000000a !important;
+  border-radius: 10px 10px 0 0 !important;
 }
 
 @media (max-width: 1366px) {
