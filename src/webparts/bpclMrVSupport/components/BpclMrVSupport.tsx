@@ -22,7 +22,7 @@ import Loader from "../Services/Loader";
 import NewsAnnouncement from "../assets/governance.jpg";
 // import BDcelebration from '../assets/celebration-BD.png';
 import GoldShild from "../assets/saftey-dashboard1.png";
-import Savemoney from "../assets/saftey-dashboard2.png";
+import HumanSafetyOfficer from "../assets/YellowSafetyWorkerEmblem.png";
 import ShortcutIcon from "../assets/shortcutsicon.png";
 import BpclMrVSupportService, {
   INavigationMenuItem,
@@ -59,6 +59,7 @@ import ViewAllReckoners from "./ViewAllReckoners";
 import MrBroadcastimage from "../assets/MR-broadcast.png";
 import SafetyTipsimg from "../assets/safteytipesImage.png";
 import TeamOperatingPrinciplesimg from "../assets/teamoperatingprinciplesImage.png";
+import ViewAllQuickLinks from "./ViewAllQuickLinks";
 
 const translations: any = {
   English: {
@@ -167,7 +168,7 @@ interface IVsupportState {
   reckoners: IReckonerItem[];
   vissionMission: IVissionMissionItem[];
   employeeGreetings: IEmployeeGreetingItem[];
-  businessPlan: IBusinessPlanItem[];
+ businessPlan: IBusinessPlanItem[];
   weeklyNotices: IWeeklyNoticeItem[];
   showBusinessPlanPage: boolean;
   showWeeklyNoticesPage: boolean;
@@ -311,179 +312,103 @@ export default class Vsupport extends React.Component<
   }
 
   private async loadPageData(): Promise<void> {
-    const startTime = performance.now();
-
-    // Start navigation independently. It must not delay hiding the loader.
-    void this.loadSafely(
-      "Navigation Menu",
-      this._service.getNavigationMenu(),
-      [] as INavigationMenuItem[],
-    ).then((navigationMenuItem) => {
-      this.setState({ navigationMenuItem }, () => this.splitMenus());
-    });
-
-    // PHASE 1: Only News, Broadcasts and Events control the loader.
-    const criticalStart = performance.now();
 
     const [
-      // welcomeBanners,
+      navigationMenuItem,
       corporateNews,
+      safetyDashBoard,
       broadcasts,
-      events,
+      quickLinks,
+      weeklyNotices,
+      businessPlan,
+      reckoners,
+      // favouriteLinks,
     ] = await Promise.all([
-      // this.loadSafely(
-      //   "banner",
-      //   this._service.getWelcomeBanners(),
-      //   [] as IWelcomeBannerItem[]
-      // ),
+
+      this.loadSafely(
+        "Navigation Menu",
+        this._service.getNavigationMenu(),
+        [] as INavigationMenuItem[],
+      ),
 
       this.loadSafely(
         "Corporate News",
         this._service.getCorporateNews(),
         [] as ICorporateNewsItem[],
       ),
+
+      this.loadSafely(
+        "Safety Dashboard",
+        this._service.getSafetyDashBoard(),
+        [] as ISafetyDashBoardItem[],
+      ),
+
       this.loadSafely(
         "Broadcasts",
         this._service.getBroadcasts(),
         [] as IBroadcastItem[],
       ),
-      this.loadSafely(
-        "Events",
-        this._service.getEvents(),
-        [] as ICorporateNewsItem[],
-      ),
-    ]);
 
-    this.setState({
-      // welcomeBanners,
-      corporateNews,
-      broadcasts,
-      events,
-      isLoading: false,
-    });
-
-    console.log(
-      "News, Broadcasts and Events loaded:",
-      (performance.now() - criticalStart).toFixed(2),
-      "ms",
-    );
-
-    console.log(
-      "Initial loader duration:",
-      (performance.now() - startTime).toFixed(2),
-      "ms",
-    );
-
-    // PHASE 2: Load the rest without blocking the initial page.
-    void this.loadRemainingSections();
-  }
-
-  private async loadRemainingSections(): Promise<void> {
-    const backgroundStart = performance.now();
-
-    // Load remaining sections in UI order.
-    // Each section updates the UI independently when its request completes.
-    const tasks: Promise<void>[] = [
-      // 1. Safety Dashboard
-      this.loadSafely(
-        "Safety Dashboard",
-        this._service.getSafetyDashBoard(),
-        [] as ISafetyDashBoardItem[],
-      ).then((safetyDashBoard) => {
-        this.setState({ safetyDashBoard });
-      }),
-
-      // 2. Success Stories
-      this.loadSafely(
-        "Success Stories",
-        this._service.getSuccessStories(),
-        [] as ISuccessStoryItem[],
-      ).then((successStories) => {
-        this.setState({ successStories });
-      }),
-
-      // 3. Testimonials
-      this.loadSafely(
-        "Testimonials",
-        this._service.getTestimonials(),
-        [] as ITestimonialItem[],
-      ).then((testimonials) => {
-        this.setState({ testimonials });
-      }),
-
-      // 4. Quick Links
       this.loadSafely(
         "Quick Links",
         this._service.getQuickLinks(),
         [] as IQuickLinkItem[],
-      ).then((quickLinks) => {
-        this.setState({ quickLinks });
-      }),
+      ),
 
-      // 5. Birthday Section
-      this.loadSafely(
-        "Birthday Section",
-        this._service.getEmployeeGreetings(),
-        [] as IEmployeeGreetingItem[],
-      ).then((employeeGreetings) => {
-        this.setState({ employeeGreetings });
-      }),
-
-      // Reckoners
-      this.loadSafely(
-        "Reckoners",
-        this._service.getReckoners(),
-        [] as IReckonerItem[],
-      ).then((reckoners) => {
-        this.setState({ reckoners });
-      }),
-
-      // 7. Weekly Notices
       this.loadSafely(
         "Weekly Notices",
         this._service.getWeeklyNotices(),
         [] as IWeeklyNoticeItem[],
-      ).then((weeklyNotices) => {
-        this.setState({ weeklyNotices });
-      }),
+      ),
 
-      // 8. Business Plan
       this.loadSafely(
         "Business Plan",
         this._service.getBusinessPlan(),
         [] as IBusinessPlanItem[],
-      ).then((businessPlan) => {
-        this.setState({ businessPlan });
-      }),
+      ),
 
-      // 9. Lateral Moves
       this.loadSafely(
-        "Lateral Moves",
-        this._service.getLateralMoves(),
-        [] as ILateralMoveItem[],
-      ).then((lateralMoves) => {
-        this.setState({ lateralMoves });
-      }),
+        "Reckoners",
+        this._service.getReckoners(),
+        [] as IReckonerItem[],
+      ),
 
-      // 10. Holiday List
-      this.loadSafely(
-        "Holidays",
-        this._service.getHolidays(),
-        [] as IHolidayItem[],
-      ).then((holidays) => {
-        this.setState({ holidays });
-      }),
-
-      // 11. Favourite Links
       this.loadSafely(
         "Favourite Links",
         this._service.getFavouriteLinks(),
         [] as IFavouriteLinkItem[],
-      ).then((favouriteLinks) => {
-        this.setState({ favouriteLinks });
-      }),
+      ),
+    ]);
 
-      // 12. Safety Tips
+    this.setState(
+      {
+        navigationMenuItem,
+        corporateNews,
+        safetyDashBoard,
+        broadcasts,
+        quickLinks,
+        weeklyNotices,
+        businessPlan,
+        reckoners,
+        //favouriteLinks,
+        isLoading: false,
+      },
+      () => {
+        this.splitMenus();
+      }
+    );
+
+    // Start Phase 2 after Phase 1 is completed
+    void this.loadRemainingSections();
+  }
+
+  private async loadRemainingSections(): Promise<void> {
+
+    const backgroundStart = performance.now();
+
+    const tasks: Promise<void>[] = [
+
+      // 1. Safety Tips
       this.loadSafely(
         "Safety Tips",
         this._service.getSafetyTips(),
@@ -492,7 +417,7 @@ export default class Vsupport extends React.Component<
         this.setState({ safetyTips });
       }),
 
-      // 13. Team Operating Principles
+      // 2. Team Operating Principles
       this.loadSafely(
         "Team Operating Principles",
         this._service.getTeamOperatingPrinciples(),
@@ -501,7 +426,34 @@ export default class Vsupport extends React.Component<
         this.setState({ teamOperatingPrinciples });
       }),
 
-      // 14. Vision and Mission
+      // 3. MR Events
+      this.loadSafely(
+        "Events",
+        this._service.getEvents(),
+        [] as ICorporateNewsItem[],
+      ).then((events) => {
+        this.setState({ events });
+      }),
+
+      // 4. Lateral Moves
+      this.loadSafely(
+        "Lateral Moves",
+        this._service.getLateralMoves(),
+        [] as ILateralMoveItem[],
+      ).then((lateralMoves) => {
+        this.setState({ lateralMoves });
+      }),
+
+      // 5. Success Stories
+      this.loadSafely(
+        "Success Stories",
+        this._service.getSuccessStories(),
+        [] as ISuccessStoryItem[],
+      ).then((successStories) => {
+        this.setState({ successStories });
+      }),
+
+      // 6. Vision and Mission
       this.loadSafely(
         "Vision and Mission",
         this._service.getVissionMission(),
@@ -510,7 +462,16 @@ export default class Vsupport extends React.Component<
         this.setState({ vissionMission });
       }),
 
-      // 15. Business Units
+      // 7. Testimonials
+      this.loadSafely(
+        "Testimonials",
+        this._service.getTestimonials(),
+        [] as ITestimonialItem[],
+      ).then((testimonials) => {
+        this.setState({ testimonials });
+      }),
+
+      // 8. Business Units
       this.loadSafely(
         "Business Units",
         this._service.getBusinessUnits(),
@@ -648,6 +609,15 @@ export default class Vsupport extends React.Component<
         <ViewAllNews
           {...this.props}
           onBack={() => this.setState({ showViewAllNewsPage: false })}
+        />
+      );
+    }
+
+    if (this.state.showViewAllQuickLinksPage) {
+      return (
+        <ViewAllQuickLinks
+          {...this.props}
+          onBack={() => this.setState({ showViewAllQuickLinksPage: false })}
         />
       );
     }
@@ -843,9 +813,8 @@ export default class Vsupport extends React.Component<
                       }
                     >
                       <i
-                        className={`bi ${
-                          this.state.showOverflowMenus ? "bi-x-lg" : "bi-list"
-                        }`}
+                        className={`bi ${this.state.showOverflowMenus ? "bi-x-lg" : "bi-list"
+                          }`}
                       />
                     </button>
                   </div>
@@ -906,12 +875,11 @@ export default class Vsupport extends React.Component<
                               id={`menu-${parentMenu.Id}`}
                               title={this.getMenuTitle(parentMenu)}
                               // className={styles.menuDropdown}
-                              className={`${styles.menuDropdown} ${
-                                parentMenu.Id ===
+                              className={`${styles.menuDropdown} ${parentMenu.Id ===
                                 visibleMenus[visibleMenus.length - 1].Id
-                                  ? styles.lastDropdown
-                                  : ""
-                              }`}
+                                ? styles.lastDropdown
+                                : ""
+                                }`}
                               show={this.state.hoveredMenuId === parentMenu.Id}
                               onMouseEnter={() =>
                                 this.setState({ hoveredMenuId: parentMenu.Id })
@@ -949,11 +917,10 @@ export default class Vsupport extends React.Component<
                         }
                       >
                         <i
-                          className={`bi ${
-                            this.state.showOverflowMenus
-                              ? "bi-chevron-up"
-                              : "bi-chevron-down"
-                          }`}
+                          className={`bi ${this.state.showOverflowMenus
+                            ? "bi-chevron-up"
+                            : "bi-chevron-down"
+                            }`}
                         />
                       </button>
                     )}
@@ -1096,6 +1063,7 @@ export default class Vsupport extends React.Component<
             </Col>
             {/* ----------newsannonuncements Ends----------- */}
 
+
             {/* ----------safetydashboard and MR businessPlan----------- */}
             <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
               {/* safetydashboard */}
@@ -1106,11 +1074,11 @@ export default class Vsupport extends React.Component<
                       (() => {
                         const latestItem = this.state.safetyDashBoard[0];
 
-                        const formattedDate = latestItem.AFDaysDate
-                          ? new Date(latestItem.AFDaysDate).toLocaleDateString(
-                              "en-GB",
-                            )
-                          : "";
+                        // const formattedDate = latestItem.AFDaysDate
+                        //   ? new Date(latestItem.AFDaysDate).toLocaleDateString(
+                        //       "en-GB",
+                        //     )
+                        //   : "";
 
                         return (
                           <div className={styles.staticHighlightsWrapper}>
@@ -1118,48 +1086,37 @@ export default class Vsupport extends React.Component<
                               <h4>{t.safetyDashboard}</h4>
                             </div>
 
-                            <div className={styles.staticHighlights}>
-                              <div
-                                className={`${styles.staticHighCard} col-5 sm-12`}
-                              >
-                                <img
-                                  src={GoldShild}
-                                  className={styles.staticImg}
-                                  alt="Gold Shield"
-                                />
+                            <div className={styles.safetyDashboard}>
+                              {/* Main Content */}
+                              <div className={styles.dashboardBody}>
+                                {/* Left Content */}
+                                <div className={styles.accidentCardContent}>
+                                  <div className={styles.shieldWrapper}>
+                                    <img
+                                      src={GoldShild}
+                                      className={styles.staticImg}
+                                      alt="Gold Shield"
+                                    />
+                                  </div>
 
-                                <div>
-                                  <h4 className={styles.staticTitle}>
-                                    {latestItem.AFDCount} Days
-                                  </h4>
+                                  <div className={styles.accidentInfo}>
+                                    <h4 className={styles.staticTitle}>
+                                      {Math.round(Number(latestItem.AFDaysCount) || 0).toLocaleString()}{" "}
+                                      Days
+                                    </h4>
 
-                                  <p
-                                    className={`${styles.staticDescription} mb-0`}
-                                  >
-                                    Accident Free Days
-                                  </p>
+                                    <p className={styles.staticDescription}>
+                                      Accident Free Days
+                                    </p>
+                                  </div>
                                 </div>
-                              </div>
 
-                              <div
-                                className={`${styles.staticHighCard} col-7 sm-12`}
-                              >
-                                <img
-                                  src={Savemoney}
-                                  className={styles.staticImg}
-                                  alt="Save Money"
-                                />
-
-                                <div>
-                                  <h4 className={styles.staticTitle}>
-                                    {latestItem.AFManHours} Million Manhours
-                                  </h4>
-
-                                  <p
-                                    className={`${styles.staticDescription} mb-0`}
-                                  >
-                                    Without Any Accident As On {formattedDate}
-                                  </p>
+                                {/* Right Illustration */}
+                                <div className={styles.workerIllustration}>
+                                  <img
+                                    src={HumanSafetyOfficer}
+                                    alt="Safety Worker"
+                                  />
                                 </div>
                               </div>
                             </div>
@@ -1235,6 +1192,8 @@ export default class Vsupport extends React.Component<
               </Col>
             </Col>
 
+
+
             {/* ----------safetydashboard and MR businessPlan Ends----------- */}
 
             {/* ---------- Quick Links ---------- */}
@@ -1243,7 +1202,7 @@ export default class Vsupport extends React.Component<
                 <div className={styles.sideCard}>
                   <div className={styles.bannerTitlelight}>
                     <h4>{t.quickLinks}</h4>
-                    {/* <a
+                    <a
                       className={styles.seeAlllight}
                       style={{ cursor: "pointer" }}
                       onClick={() =>
@@ -1253,12 +1212,12 @@ export default class Vsupport extends React.Component<
                       }
                     >
                       See All
-                    </a> */}
+                    </a>
                   </div>
 
                   <div className={styles.quickLinksList}>
                     {this.state.quickLinks &&
-                    this.state.quickLinks.length > 0 ? (
+                      this.state.quickLinks.length > 0 ? (
                       this.state.quickLinks.map((item) => (
                         <a
                           key={item.Id}
@@ -1328,7 +1287,7 @@ export default class Vsupport extends React.Component<
                   </Card.Header>
                   <Card.Body className="px-2 pb-2 pt-0">
                     {this.state.weeklyNotices &&
-                    this.state.weeklyNotices.length > 0 ? (
+                      this.state.weeklyNotices.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1398,7 +1357,7 @@ export default class Vsupport extends React.Component<
             {/* <Col xs={12} sm={6} md={3} className="mt-md-0  mt-3"> */}
             <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
-                <Card className={styles.rowTwoCard}>
+                <Card className={styles.rowTwoCard1}>
                   <Card.Header
                     className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
                   >
@@ -1420,7 +1379,7 @@ export default class Vsupport extends React.Component<
                   </Card.Header>
                   <Card.Body className="px-2 pb-2 pt-0">
                     {this.state.businessPlan &&
-                    this.state.businessPlan.length > 0 ? (
+                      this.state.businessPlan.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1558,7 +1517,7 @@ export default class Vsupport extends React.Component<
             {/* <Col xs={12} sm={6} md={3} className="mt-md-0  mt-3"> */}
             <Col xs={12} sm={6} md={6} lg={3} className="mt-lg-0 mt-3">
               <div className={styles.weeklyNoticesCarouselSection}>
-                <Card className={styles.rowTwoCard}>
+                <Card className={styles.rowTwoCard1}>
                   <Card.Header
                     className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
                   >
@@ -1642,7 +1601,7 @@ export default class Vsupport extends React.Component<
                   </Card.Header>
                   <Card.Body>
                     {this.state.safetyTips &&
-                    this.state.safetyTips.length > 0 ? (
+                      this.state.safetyTips.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1725,7 +1684,7 @@ export default class Vsupport extends React.Component<
                   </Card.Header>
                   <Card.Body>
                     {this.state.teamOperatingPrinciples &&
-                    this.state.teamOperatingPrinciples.length > 0 ? (
+                      this.state.teamOperatingPrinciples.length > 0 ? (
                       <Carousel
                         indicators
                         controls={false}
@@ -1803,7 +1762,7 @@ export default class Vsupport extends React.Component<
 
           {/* <!-- ========== Start 4th row Section ========== --> */}
 
-          <Row className={` ${styles.blueBg} py-5 px-3 my-4`}>
+          <Row className={` ${styles.blueBg} py-4 px-3 my-4`}>
             {/* <!-- ========== Start MR Events Section ========== --> */}
 
             <Col className="mt-lg-0 mt-3 col-lg col-md-12 col-sm-6 col-12">
@@ -1878,9 +1837,9 @@ export default class Vsupport extends React.Component<
                                 <img
                                   src={item.ImageUrl}
                                   alt={item.Title}
-                                  // onError={(e) => {
-                                  //   e.currentTarget.src = "/SiteAssets/default-event.jpg";
-                                  // }}
+                                // onError={(e) => {
+                                //   e.currentTarget.src = "/SiteAssets/default-event.jpg";
+                                // }}
                                 />
 
                                 <div className={styles.eventContent}>
@@ -1951,7 +1910,7 @@ export default class Vsupport extends React.Component<
                   <div className={styles.portalInfoCard}>
                     <div className={styles.portalListArea}>
                       {this.state.lateralMoves &&
-                      this.state.lateralMoves.length > 0 ? (
+                        this.state.lateralMoves.length > 0 ? (
                         this.state.lateralMoves.map((item) => (
                           <div
                             key={item.Id}
@@ -2059,7 +2018,7 @@ export default class Vsupport extends React.Component<
             <Col xs={12} sm={12} md={12} lg={9}>
               {/* <div className={styles.missionContentSection}> */}
               {this.state.vissionMission &&
-              this.state.vissionMission.length > 0 ? (
+                this.state.vissionMission.length > 0 ? (
                 <Row>
                   {this.state.vissionMission.map((item) => (
                     <Col
@@ -2128,7 +2087,7 @@ export default class Vsupport extends React.Component<
             <Col xs={12} sm={12} md={12} lg={3}>
               <Card className={styles.rowFifthCard}>
                 <Card.Header
-                  className={`${styles.customCardHeader} d-flex justify-content-between align-items-center bg-white`}
+                  className={`${styles.customCardHeader} d-flex justify-content-between align-items-center`}
                 >
                   <h3 className={styles.weeklyNoticeHeader}>Testimonials</h3>
                 </Card.Header>
@@ -2217,7 +2176,7 @@ export default class Vsupport extends React.Component<
                 </h4>
 
                 {this.state.businessUnits &&
-                this.state.businessUnits.length > 0 ? (
+                  this.state.businessUnits.length > 0 ? (
                   <div className={styles.marqueeWrapper}>
                     <div className={styles.marqueeTrack}>
                       {[

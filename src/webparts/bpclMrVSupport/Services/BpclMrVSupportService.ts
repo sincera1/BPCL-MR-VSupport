@@ -33,7 +33,7 @@ export interface IWelcomeBannerItem {
 export interface ISafetyDashBoardItem {
     Id: number;
     AFDaysDate: string;
-    AFDCount: number;
+    AFDaysCount: number;
     AFManHours: number;
 }
 
@@ -75,6 +75,7 @@ export interface ICorporateNewsItem {
     Id: number;
     Title: string;
     PublishedDate: string;
+    IsMandatory: boolean;
     ImageUrl: string;
     FileUrl?: string;
     MainDescription?: string;
@@ -273,13 +274,14 @@ export default class BpclMrVSupportService {
         const items = await this.sp.web.lists
             .getByTitle("MR_SL_SafetyDashboard")
             .items
-            .select("Id", "AFDaysDate", "AFDCount", "AFManHours")
+            .select("Id", "AFDaysDate", "AFDaysCount", "AFManHours")
+            .filter("IsActive eq 1")
             .orderBy("ID", false)();
         return items.map((item: any) => ({
 
             Id: item.Id,
             AFDaysDate: item.AFDaysDate,
-            AFDCount: item.AFDCount,
+            AFDaysCount: item.AFDaysCount,
             AFManHours: item.AFManHours
 
         })
@@ -323,6 +325,7 @@ export default class BpclMrVSupportService {
             .items
             .select("Id", "Title", "Description", "AttachmentFiles", "AttachmentFiles/FileName")
             .expand("AttachmentFiles")
+            .top(5)
             .orderBy("Id", false)();
 
         return items.map((item: any) => {
@@ -396,41 +399,64 @@ export default class BpclMrVSupportService {
 
     public async getCorporateNews(): Promise<ICorporateNewsItem[]> {
 
-        const filterQuery =
-            `CommunicationType eq 'News' and Status eq 'Published'`;
+        const baseFilter =
+            "CommunicationType eq 'News' and Status eq 'Published'";
 
-        const items = await this.publishingHubSp.web.lists
+        // Fetch latest 5 Mandatory News
+        const mandatoryItems = await this.publishingHubSp.web.lists
             .getByTitle("CorpCommunication")
             .items
             .select(
                 "Id",
                 "Title",
                 "PublishedDate",
-                "AttachmentFiles"
+                "IsMandatory",
+                "AttachmentFiles/FileName",
+                "AttachmentFiles/ServerRelativeUrl"
             )
             .expand("AttachmentFiles")
-            .filter(filterQuery)
+            .filter(`${baseFilter} and IsMandatory eq 1`)
             .orderBy("PublishedDate", false)
-            .top(15)();
+            .top(5)();
 
+        // Fetch latest 5 Regular News
+        const regularItems = await this.publishingHubSp.web.lists
+            .getByTitle("CorpCommunication")
+            .items
+            .select(
+                "Id",
+                "Title",
+                "PublishedDate",
+                "IsMandatory",
+                "AttachmentFiles/FileName",
+                "AttachmentFiles/ServerRelativeUrl"
+            )
+            .expand("AttachmentFiles")
+            .filter(`${baseFilter} and IsMandatory eq 0`)
+            .orderBy("PublishedDate", false)
+            .top(5)();
 
-        const results = items.map((item) => {
+        // Combine both results
+        const items = [...mandatoryItems, ...regularItems];
 
-            const imageFile = item.AttachmentFiles?.find(
-                (file: any) =>
-                    file.FileName.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp|jfif)$/)
+        // Map results
+        const results: ICorporateNewsItem[] = items.map((item) => {
+
+            const attachments = item.AttachmentFiles || [];
+
+            const imageFile = attachments.find((file: any) =>
+                /\.(jpg|jpeg|png|gif|webp|jfif)$/i.test(file.FileName || "")
             );
 
-            const pdfFile = item.AttachmentFiles?.find(
-                (file: any) =>
-                    file.FileName.toLowerCase().endsWith(".pdf")
+            const pdfFile = attachments.find((file: any) =>
+                /\.pdf$/i.test(file.FileName || "")
             );
-
 
             return {
                 Id: item.Id,
                 Title: item.Title,
                 PublishedDate: item.PublishedDate,
+                "IsMandatory": item.IsMandatory,
 
                 ImageUrl: imageFile
                     ? imageFile.ServerRelativeUrl
@@ -500,14 +526,14 @@ export default class BpclMrVSupportService {
                 "Id",
                 "Title",
                 "PublishedDate",
-
                 "AttachmentFiles",
-                "ThumbnailCaption"
+                "ThumbnailCaption",
+                "IsMandatory"
             )
             .expand("AttachmentFiles")
             .filter(filterQuery)
             .orderBy("PublishedDate", false)
-            .top(15)();
+            .top(5)();
 
         return items.map(item => {
 
@@ -535,7 +561,8 @@ export default class BpclMrVSupportService {
                     ? pdfFile.ServerRelativeUrl
                     : "",
 
-                ThumbnailCaption: item.ThumbnailCaption
+                ThumbnailCaption: item.ThumbnailCaption,
+                IsMandatory: item.IsMandatory
             };
         });
     }
@@ -670,9 +697,9 @@ export default class BpclMrVSupportService {
                     "Id",
                     false
                 )
-                .top(
-                    6
-                )();
+                .top(6)();
+                    
+                
 
         return items.map(
             (item: any) => {
@@ -865,7 +892,7 @@ export default class BpclMrVSupportService {
         const items = await this.sp.web.lists.getByTitle("MR_SL_VissionMission")
 
             .items
-            .select("Id", "VMTitle", "VMDescription", "AttachmentFiles", "TitleHindi","TitleMarathi", "AttachmentFiles/FileName")
+            .select("Id", "VMTitle", "VMDescription", "AttachmentFiles", "TitleHindi", "TitleMarathi", "AttachmentFiles/FileName")
             .expand("AttachmentFiles")
             .orderBy("Id", false)();
 
